@@ -1,0 +1,269 @@
+local root = vim.fs.dirname(vim.fs.dirname(vim.fs.abspath(debug.getinfo(1, 'S').source:sub(2))))
+vim.opt.runtimepath:prepend(root)
+vim.o.termguicolors = true
+
+local accents = { 'red', 'orange', 'yellow', 'green', 'cyan', 'blue', 'violet', 'magenta' }
+
+local function channels(color)
+  if type(color) == 'string' then
+    color = tonumber(color:sub(2), 16)
+  end
+  local result = {}
+  for index, shift in ipairs { 65536, 256, 1 } do
+    local value = math.floor(color / shift) % 256 / 255
+    result[index] = value <= 0.04045 and value / 12.92 or ((value + 0.055) / 1.055) ^ 2.4
+  end
+  return result
+end
+
+local function luminance(color)
+  local c = channels(color)
+  return 0.2126 * c[1] + 0.7152 * c[2] + 0.0722 * c[3]
+end
+
+local function contrast(a, b)
+  local x, y = luminance(a), luminance(b)
+  return (math.max(x, y) + 0.05) / (math.min(x, y) + 0.05)
+end
+
+local function oklab(color)
+  local c = channels(color)
+  local l = (0.4122214708 * c[1] + 0.5363325363 * c[2] + 0.0514459929 * c[3]) ^ (1 / 3)
+  local m = (0.2119034982 * c[1] + 0.6806995451 * c[2] + 0.1073969566 * c[3]) ^ (1 / 3)
+  local s = (0.0883024619 * c[1] + 0.2817188376 * c[2] + 0.6299787005 * c[3]) ^ (1 / 3)
+  return {
+    0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s,
+    1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
+    0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s,
+  }
+end
+
+local function distance(a, b)
+  local x, y = oklab(a), oklab(b)
+  return math.sqrt((x[1] - y[1]) ^ 2 + (x[2] - y[2]) ^ 2 + (x[3] - y[3]) ^ 2)
+end
+
+local function hue_saturation(color)
+  local r, g, b = math.floor(color / 65536) % 256 / 255, math.floor(color / 256) % 256 / 255, color % 256 / 255
+  local high, low = math.max(r, g, b), math.min(r, g, b)
+  local delta = high - low
+  if delta == 0 then
+    return 0, 0
+  end
+  local hue = high == r and (g - b) / delta % 6 or high == g and (b - r) / delta + 2 or (r - g) / delta + 4
+  return hue * 60, delta / (1 - math.abs(high + low - 1))
+end
+
+local function hl(name)
+  return vim.api.nvim_get_hl(0, { name = name, link = false })
+end
+
+local function between(value, low, high, label)
+  assert(value >= low and value <= high, ('%s: %.2f not in %.2f..%.2f'):format(label, value, low, high))
+end
+
+local function load(options)
+  require('temple').setup(options)
+  vim.cmd.colorscheme 'temple'
+end
+
+local cases = {
+  {
+    'activates as a dark colorscheme even from a light background',
+    function()
+      vim.o.background = 'light'
+      load()
+      assert(vim.g.colors_name == 'temple', 'colors_name is ' .. tostring(vim.g.colors_name))
+      assert(vim.o.background == 'dark', 'background is ' .. vim.o.background)
+    end,
+  },
+  {
+    'paints editor surfaces in deep saturated jade',
+    function()
+      load()
+      for _, name in ipairs { 'Normal', 'NormalFloat', 'CursorLine', 'Visual', 'PmenuSel', 'StatusLine' } do
+        local hue, saturation = hue_saturation(hl(name).bg)
+        between(hue, 145, 170, name .. ' hue')
+        between(saturation, 0.6, 0.85, name .. ' saturation')
+      end
+    end,
+  },
+  {
+    'keeps accents vivid while body text stays muted',
+    function()
+      load()
+      local palette = require('temple.palette').get()
+      for _, name in ipairs(accents) do
+        local _, saturation = hue_saturation(tonumber(palette[name]:sub(2), 16))
+        between(saturation, 0.5, 1, name .. ' saturation')
+      end
+      local _, saturation = hue_saturation(hl('Normal').fg)
+      between(saturation, 0, 0.35, 'Normal saturation')
+    end,
+  },
+  {
+    'keeps body text readable without glare',
+    function()
+      load()
+      local normal = hl 'Normal'
+      between(contrast(normal.fg, normal.bg), 7, 9, 'Normal')
+    end,
+  },
+  {
+    'keeps accents legible and no louder than body text',
+    function()
+      load()
+      local normal = hl 'Normal'
+      local palette = require('temple.palette').get()
+      local ceiling = contrast(normal.fg, normal.bg)
+      for _, name in ipairs(accents) do
+        between(contrast(palette[name], normal.bg), 4.5, ceiling, name)
+      end
+      between(contrast(hl('Comment').fg, normal.bg), 4, 5.5, 'Comment')
+    end,
+  },
+  {
+    'keeps accents distinguishable from each other',
+    function()
+      local palette = require('temple.palette').get()
+      for i, a in ipairs(accents) do
+        for j = i + 1, #accents do
+          local b = accents[j]
+          local gap = distance(palette[a], palette[b])
+          assert(gap >= 0.05, ('%s/%s: %.3f'):format(a, b, gap))
+        end
+      end
+    end,
+  },
+  {
+    'keeps body text readable on selection, search and diff backgrounds',
+    function()
+      load()
+      local fg = hl('Normal').fg
+      for _, name in ipairs { 'CursorLine', 'Visual', 'Search', 'IncSearch', 'PmenuSel', 'DiffAdd', 'DiffChange', 'DiffDelete', 'DiffText' } do
+        local group = hl(name)
+        assert(group.bg, name .. ' has no background')
+        between(contrast(group.fg or fg, group.bg), 4.5, 21, name)
+      end
+    end,
+  },
+  {
+    'links only to groups that exist',
+    function()
+      load()
+      for name, spec in pairs(require('temple.groups').get(require('temple.palette').get(), { transparent = false })) do
+        if spec.link then
+          assert(next(hl(name)), name .. ' -> ' .. spec.link)
+        end
+      end
+    end,
+  },
+  {
+    'drops the editor background when transparent',
+    function()
+      load { transparent = true }
+      assert(hl('Normal').bg == nil, 'Normal still has a background')
+      assert(hl('NormalFloat').bg, 'NormalFloat lost its background')
+    end,
+  },
+  {
+    'applies overrides and forgets them on the next setup',
+    function()
+      load {
+        on_colors = function(colors)
+          colors.fg = '#123456'
+        end,
+        on_highlights = function(highlights, colors)
+          highlights.Comment = { fg = colors.fg }
+        end,
+      }
+      assert(hl('Normal').fg == 0x123456, 'on_colors ignored')
+      assert(hl('Comment').fg == 0x123456, 'on_highlights ignored')
+      load()
+      assert(hl('Normal').fg ~= 0x123456, 'on_colors leaked')
+      assert(hl('Comment').fg ~= 0x123456, 'on_highlights leaked')
+    end,
+  },
+  {
+    'clears groups left by the previous colorscheme',
+    function()
+      vim.api.nvim_set_hl(0, 'PreviousThemeOnly', { fg = '#ff00ff' })
+      load()
+      assert(next(hl 'PreviousThemeOnly') == nil, 'stale group survived')
+    end,
+  },
+  {
+    'matches the terminal and Ghostty palettes',
+    function()
+      load()
+      local palette = require('temple.palette').get()
+      local ghostty, ansi = {}, {}
+      for line in io.lines(root .. '/extras/ghostty/temple') do
+        local index, color = line:match '^palette = (%d+)=(#%x+)$'
+        if index then
+          ansi[tonumber(index)] = color
+        else
+          local key, value = line:match '^([%w-]+) = (#%x+)$'
+          if key then
+            ghostty[key] = value
+          end
+        end
+      end
+      assert(ghostty.background == palette.bg, 'background differs')
+      assert(ghostty.foreground == palette.fg, 'foreground differs')
+      for index = 0, 15 do
+        local expected = vim.g['terminal_color_' .. index]
+        assert(expected and ansi[index] == expected, ('color %d: %s ~= %s'):format(index, ansi[index], expected))
+      end
+    end,
+  },
+  {
+    'provides an omp theme built only from the shared palette',
+    function()
+      load()
+      local palette = require('temple.palette').get()
+      local theme = vim.json.decode(table.concat(vim.fn.readfile(root .. '/extras/omp/temple.json'), '\n'))
+      assert(theme.name == 'temple', 'name is ' .. tostring(theme.name))
+      for name, color in pairs(theme.vars) do
+        assert(palette[name] == color, ('%s: %s ~= %s'):format(name, color, tostring(palette[name])))
+      end
+      for token, name in pairs(theme.colors) do
+        assert(theme.vars[name], token .. ' -> ' .. name)
+      end
+      for index = 0, 15 do
+        assert(theme.terminal.ansi[index + 1] == vim.g['terminal_color_' .. index], 'ansi ' .. index .. ' differs')
+      end
+      local function color(token)
+        return theme.vars[theme.colors[token]]
+      end
+      for _, token in ipairs { 'selectedBg', 'userMessageBg', 'customMessageBg', 'toolPendingBg', 'toolSuccessBg', 'toolErrorBg', 'statusLineBg' } do
+        between(contrast(color 'text', color(token)), 4.5, 21, token)
+      end
+      between(contrast(color 'toolDiffAdded', color 'toolSuccessBg'), 4, 21, 'toolDiffAdded')
+      between(contrast(color 'toolDiffRemoved', color 'toolSuccessBg'), 3.5, 21, 'toolDiffRemoved')
+    end,
+  },
+  {
+    'provides a lualine theme with readable mode sections',
+    function()
+      local theme = require 'lualine.themes.temple'
+      for _, mode in ipairs { 'normal', 'insert', 'visual', 'replace', 'command', 'terminal' } do
+        local section = theme[mode].a
+        between(contrast(section.fg, section.bg), 4.5, 21, mode)
+      end
+    end,
+  },
+}
+
+local failed = 0
+for _, case in ipairs(cases) do
+  local ok, err = pcall(case[2])
+  if ok then
+    print('ok   ' .. case[1])
+  else
+    failed = failed + 1
+    print('FAIL ' .. case[1] .. '\n     ' .. tostring(err):gsub('\n.*', ''))
+  end
+end
+print(('%d passed, %d failed'):format(#cases - failed, failed))
+os.exit(failed == 0 and 0 or 1)

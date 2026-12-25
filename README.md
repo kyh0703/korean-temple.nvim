@@ -1,0 +1,68 @@
+# temple.nvim
+
+절 사진에서 뽑은 Neovim 다크 컬러스킴입니다. 단청의 옥색을 배경으로, 마당의 모래색을 본문으로 씁니다.
+
+![미리보기](assets/preview.png)
+
+## 설치
+
+```lua
+{
+  'kyh0703/temple.nvim',
+  lazy = false,
+  priority = 1000,
+  opts = {},
+}
+```
+
+```lua
+vim.cmd.colorscheme 'temple'
+```
+
+Neovim 0.10 이상이 필요합니다. lualine은 `theme = 'auto'`로 자동 적용됩니다.
+
+## 색
+
+| 역할 | 색 | 출처 |
+| --- | --- | --- |
+| 배경 | `#052c21` | 깊은 옥색 |
+| 선택 영역 | `#0e4937` | 옥색 |
+| 메뉴 선택 | `#11533f` | 밝은 옥색 |
+| 본문 | `#c4b79c` | 마당 모래 |
+| 주석 | `#70988b` | 바랜 옥색 |
+| 키워드 | `#ec6b52` | 붉은 기둥 |
+| 문자열 | `#91b334` | 단청 녹색 |
+| 속성 | `#34b9a7` | 단청 청록 |
+| 함수 | `#5ba9e0` | 하늘 |
+| 타입 | `#d4a628` | 황토 |
+| 상수 | `#e38b3e` | 나무 |
+
+본문 대비는 7~9:1, 강조색은 채도 50% 이상, 대비 4.5:1 이상이면서 본문보다 낮게 유지합니다.
+
+## 옵션
+
+```lua
+require('temple').setup {
+  transparent = false,
+  on_colors = function(colors) end,
+  on_highlights = function(highlights, colors) end,
+}
+```
+
+## Ghostty
+
+`extras/ghostty/temple`을 `~/.config/ghostty/themes/`에 복사하고 `theme = temple`으로 설정합니다.
+
+## omp
+
+`extras/omp/temple.json`을 `~/.omp/agent/themes/`에 복사하고 테마를 바꿉니다.
+
+```sh
+omp config set theme.dark temple
+```
+
+## 테스트
+
+```sh
+nvim -l tests/run.lua
+```

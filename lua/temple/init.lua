@@ -1,0 +1,56 @@
+local M = {}
+
+local defaults = {
+  transparent = false,
+  on_colors = function() end,
+  on_highlights = function() end,
+}
+
+local options = defaults
+
+function M.setup(opts)
+  options = vim.tbl_extend('force', defaults, opts or {})
+end
+
+local function set_terminal_colors(c)
+  local ansi = {
+    c.bg_dark,
+    c.red,
+    c.green,
+    c.yellow,
+    c.blue,
+    c.magenta,
+    c.cyan,
+    c.fg_dim,
+    c.comment,
+    c.red,
+    c.green,
+    c.yellow,
+    c.blue,
+    c.magenta,
+    c.cyan,
+    c.fg,
+  }
+  for index, color in ipairs(ansi) do
+    vim.g['terminal_color_' .. index - 1] = color
+  end
+end
+
+function M.load()
+  local colors = require('temple.palette').get()
+  options.on_colors(colors)
+  local highlights = require('temple.groups').get(colors, options)
+  options.on_highlights(highlights, colors)
+
+  vim.o.background = 'dark'
+  vim.cmd 'highlight clear'
+  vim.o.termguicolors = true
+  vim.g.colors_name = 'temple'
+
+  for name, spec in pairs(highlights) do
+    vim.api.nvim_set_hl(0, name, spec)
+  end
+  set_terminal_colors(colors)
+end
+
+return M
