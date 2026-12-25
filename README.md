@@ -4,15 +4,15 @@ A dark Neovim colorscheme inspired by a Korean temple.
 
 한국 절(Korean temple)의 색에서 따온 Neovim 다크 컬러스킴입니다. 단청의 옥색을 배경으로, 마당의 모래색을 본문으로 씁니다.
 
-![미리보기](assets/preview.png)
+![Neovim 미리보기](assets/preview.jpg)
+
+![omp 미리보기](assets/omp.jpg)
 
 ## 모티브
 
 처마의 단청, 붉은 기둥, 모래 마당이 있는 한국 절에서 색을 따왔습니다.
 
-![테마 색으로 그린 한국 절(Korean temple)](assets/temple.svg)
-
-테마 팔레트로 그린 AI 그림입니다. 배경은 단청의 옥색을 글자가 잘 읽히도록 더 어둡고 진하게 조정한 색입니다.
+![한국 절(Korean temple)](assets/temple.jpg)
 
 ## 설치
 
@@ -62,6 +62,14 @@ require('korean-temple').setup {
 ## Ghostty
 
 `extras/ghostty/korean-temple`을 `~/.config/ghostty/themes/`에 복사하고 `theme = korean-temple`로 설정합니다.
+
+미리보기처럼 반투명하게 쓰려면 아래 설정을 더합니다.
+
+```ini
+background-opacity = 0.90
+background-opacity-cells = true
+background-blur-radius = 30
+```
 
 ## omp
 
