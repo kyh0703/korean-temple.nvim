@@ -31,8 +31,8 @@ Requires Neovim 0.10 or later. Lualine picks up the theme automatically with `th
 | Selection | `#0e4937` | Jade |
 | Menu selection | `#11533f` | Light jade |
 | Text | `#c4b79c` | Courtyard sand |
-| Comments | `#70988b` | Faded jade |
-| Keywords | `#ec6b52` | Red pillars |
+| Comments | `#799f93` | Faded jade |
+| Keywords | `#e47761` | Red pillars |
 | Strings | `#91b334` | Dancheong green |
 | Properties | `#34b9a7` | Dancheong teal |
 | Functions | `#5ba9e0` | Sky |
