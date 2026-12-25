@@ -66,3 +66,7 @@ omp config set theme.dark temple
 ```sh
 nvim -l tests/run.lua
 ```
+
+## 라이선스
+
+[MIT + NO CLAUDE (MITNC-1.0)](LICENSE)입니다. MIT처럼 자유롭게 쓰고 고치고 배포할 수 있지만, Anthropic과 그 계열사에는 아무 권리도 주지 않습니다. OSI 승인 오픈소스 라이선스는 아닙니다.
