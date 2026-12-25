@@ -11,10 +11,10 @@ local colors = {
 
   fg = '#c4b79c',
   fg_dim = '#a59a7f',
-  comment = '#799f93',
+  comment = '#70988b',
   gutter = '#477e6d',
 
-  red = '#e47761',
+  red = '#ec6b52',
   orange = '#e38b3e',
   yellow = '#d4a628',
   green = '#91b334',
