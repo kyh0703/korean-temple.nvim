@@ -1,0 +1,1 @@
+require('korean-temple').load()

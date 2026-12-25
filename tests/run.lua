@@ -63,8 +63,8 @@ local function between(value, low, high, label)
 end
 
 local function load(options)
-  require('temple').setup(options)
-  vim.cmd.colorscheme 'temple'
+  require('korean-temple').setup(options)
+  vim.cmd.colorscheme 'korean-temple'
 end
 
 local cases = {
@@ -73,7 +73,7 @@ local cases = {
     function()
       vim.o.background = 'light'
       load()
-      assert(vim.g.colors_name == 'temple', 'colors_name is ' .. tostring(vim.g.colors_name))
+      assert(vim.g.colors_name == 'korean-temple', 'colors_name is ' .. tostring(vim.g.colors_name))
       assert(vim.o.background == 'dark', 'background is ' .. vim.o.background)
     end,
   },
@@ -92,7 +92,7 @@ local cases = {
     'keeps accents vivid while body text stays muted',
     function()
       load()
-      local palette = require('temple.palette').get()
+      local palette = require('korean-temple.palette').get()
       for _, name in ipairs(accents) do
         local _, saturation = hue_saturation(tonumber(palette[name]:sub(2), 16))
         between(saturation, 0.5, 1, name .. ' saturation')
@@ -114,7 +114,7 @@ local cases = {
     function()
       load()
       local normal = hl 'Normal'
-      local palette = require('temple.palette').get()
+      local palette = require('korean-temple.palette').get()
       local ceiling = contrast(normal.fg, normal.bg)
       for _, name in ipairs(accents) do
         between(contrast(palette[name], normal.bg), 4.5, ceiling, name)
@@ -125,7 +125,7 @@ local cases = {
   {
     'keeps accents distinguishable from each other',
     function()
-      local palette = require('temple.palette').get()
+      local palette = require('korean-temple.palette').get()
       for i, a in ipairs(accents) do
         for j = i + 1, #accents do
           local b = accents[j]
@@ -151,7 +151,7 @@ local cases = {
     'links only to groups that exist',
     function()
       load()
-      for name, spec in pairs(require('temple.groups').get(require('temple.palette').get(), { transparent = false })) do
+      for name, spec in pairs(require('korean-temple.groups').get(require('korean-temple.palette').get(), { transparent = false })) do
         if spec.link then
           assert(next(hl(name)), name .. ' -> ' .. spec.link)
         end
@@ -196,9 +196,9 @@ local cases = {
     'matches the terminal and Ghostty palettes',
     function()
       load()
-      local palette = require('temple.palette').get()
+      local palette = require('korean-temple.palette').get()
       local ghostty, ansi = {}, {}
-      for line in io.lines(root .. '/extras/ghostty/temple') do
+      for line in io.lines(root .. '/extras/ghostty/korean-temple') do
         local index, color = line:match '^palette = (%d+)=(#%x+)$'
         if index then
           ansi[tonumber(index)] = color
@@ -221,9 +221,9 @@ local cases = {
     'provides an omp theme built only from the shared palette',
     function()
       load()
-      local palette = require('temple.palette').get()
-      local theme = vim.json.decode(table.concat(vim.fn.readfile(root .. '/extras/omp/temple.json'), '\n'))
-      assert(theme.name == 'temple', 'name is ' .. tostring(theme.name))
+      local palette = require('korean-temple.palette').get()
+      local theme = vim.json.decode(table.concat(vim.fn.readfile(root .. '/extras/omp/korean-temple.json'), '\n'))
+      assert(theme.name == 'korean-temple', 'name is ' .. tostring(theme.name))
       for name, color in pairs(theme.vars) do
         assert(palette[name] == color, ('%s: %s ~= %s'):format(name, color, tostring(palette[name])))
       end
@@ -246,7 +246,7 @@ local cases = {
   {
     'provides a lualine theme with readable mode sections',
     function()
-      local theme = require 'lualine.themes.temple'
+      local theme = require 'lualine.themes.korean-temple'
       for _, mode in ipairs { 'normal', 'insert', 'visual', 'replace', 'command', 'terminal' } do
         local section = theme[mode].a
         between(contrast(section.fg, section.bg), 4.5, 21, mode)

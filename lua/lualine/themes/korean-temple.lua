@@ -1,4 +1,4 @@
-local c = require('temple.palette').get()
+local c = require('korean-temple.palette').get()
 
 local function mode(color)
   return {

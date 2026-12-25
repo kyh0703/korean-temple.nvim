@@ -1,4 +1,4 @@
-# temple.nvim
+# korean-temple.nvim
 
 A dark Neovim colorscheme inspired by a Korean temple.
 
@@ -18,7 +18,7 @@ A dark Neovim colorscheme inspired by a Korean temple.
 
 ```lua
 {
-  'kyh0703/temple.nvim',
+  'kyh0703/korean-temple.nvim',
   lazy = false,
   priority = 1000,
   opts = {},
@@ -26,7 +26,7 @@ A dark Neovim colorscheme inspired by a Korean temple.
 ```
 
 ```lua
-vim.cmd.colorscheme 'temple'
+vim.cmd.colorscheme 'korean-temple'
 ```
 
 Neovim 0.10 이상이 필요합니다. lualine은 `theme = 'auto'`로 자동 적용됩니다.
@@ -52,7 +52,7 @@ Neovim 0.10 이상이 필요합니다. lualine은 `theme = 'auto'`로 자동 적
 ## 옵션
 
 ```lua
-require('temple').setup {
+require('korean-temple').setup {
   transparent = false,
   on_colors = function(colors) end,
   on_highlights = function(highlights, colors) end,
@@ -61,14 +61,14 @@ require('temple').setup {
 
 ## Ghostty
 
-`extras/ghostty/temple`을 `~/.config/ghostty/themes/`에 복사하고 `theme = temple`으로 설정합니다.
+`extras/ghostty/korean-temple`을 `~/.config/ghostty/themes/`에 복사하고 `theme = korean-temple`로 설정합니다.
 
 ## omp
 
-`extras/omp/temple.json`을 `~/.omp/agent/themes/`에 복사하고 테마를 바꿉니다.
+`extras/omp/korean-temple.json`을 `~/.omp/agent/themes/`에 복사하고 테마를 바꿉니다.
 
 ```sh
-omp config set theme.dark temple
+omp config set theme.dark korean-temple
 ```
 
 ## 테스트
