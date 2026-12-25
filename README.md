@@ -1,8 +1,18 @@
 # temple.nvim
 
-절 사진에서 뽑은 Neovim 다크 컬러스킴입니다. 단청의 옥색을 배경으로, 마당의 모래색을 본문으로 씁니다.
+A dark Neovim colorscheme inspired by a Korean temple.
+
+한국 절(Korean temple)의 색에서 따온 Neovim 다크 컬러스킴입니다. 단청의 옥색을 배경으로, 마당의 모래색을 본문으로 씁니다.
 
 ![미리보기](assets/preview.png)
+
+## 모티브
+
+처마의 단청, 붉은 기둥, 모래 마당이 있는 한국 절에서 색을 따왔습니다.
+
+![테마 색으로 그린 한국 절(Korean temple)](assets/temple.svg)
+
+테마 팔레트로 그린 AI 그림입니다. 배경은 단청의 옥색을 글자가 잘 읽히도록 더 어둡고 진하게 조정한 색입니다.
 
 ## 설치
 
