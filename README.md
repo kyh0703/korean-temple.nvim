@@ -6,14 +6,6 @@ A dark Neovim colorscheme inspired by a Korean temple.
 
 ![Neovim 미리보기](assets/preview.jpg)
 
-![omp 미리보기](assets/omp.jpg)
-
-## 모티브
-
-처마의 단청, 붉은 기둥, 모래 마당이 있는 한국 절에서 색을 따왔습니다.
-
-![한국 절(Korean temple)](assets/temple.jpg)
-
 ## 설치
 
 ```lua
