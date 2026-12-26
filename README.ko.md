@@ -8,8 +8,6 @@
 
 ![Neovim 라이트 미리보기](assets/preview-light.jpg)
 
-라이트 미리보기 배경: 교육나무, [낙산사 해수관음상 07](https://commons.wikimedia.org/wiki/File:%EB%82%99%EC%82%B0%EC%82%AC_%ED%95%B4%EC%88%98%EA%B4%80%EC%9D%8C%EC%83%81_07.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0). 사진을 자르고 편집기 창을 얹었습니다.
-
 ## 설치
 
 ```lua
