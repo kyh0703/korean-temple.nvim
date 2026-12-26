@@ -36,19 +36,19 @@ local function set_terminal_colors(c)
   end
 end
 
-function M.load()
-  local colors = require('korean-temple.palette').get()
+function M.load(name, background)
+  local colors = require('korean-temple.palette').get(name)
   options.on_colors(colors)
   local highlights = require('korean-temple.groups').get(colors, options)
   options.on_highlights(highlights, colors)
 
-  vim.o.background = 'dark'
+  vim.o.background = background
   vim.cmd 'highlight clear'
   vim.o.termguicolors = true
-  vim.g.colors_name = 'korean-temple'
+  vim.g.colors_name = name
 
-  for name, spec in pairs(highlights) do
-    vim.api.nvim_set_hl(0, name, spec)
+  for group, spec in pairs(highlights) do
+    vim.api.nvim_set_hl(0, group, spec)
   end
   set_terminal_colors(colors)
 end

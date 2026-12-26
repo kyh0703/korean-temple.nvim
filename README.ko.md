@@ -2,7 +2,7 @@
 
 [English](README.md) | 한국어
 
-한국 절(Korean temple)의 색에서 따온 Neovim 다크 컬러스킴입니다. 단청의 옥색을 배경으로, 마당의 모래색을 본문으로 씁니다.
+한국 절(Korean temple)의 색에서 따온 Neovim 컬러스킴입니다. 다크와 라이트가 있습니다. 다크는 단청의 옥색을 배경으로, 마당의 모래색을 본문으로 씁니다. 라이트는 동해안의 절 낙산사에서 색을 가져와 하늘을 배경으로, 해수관음상의 화강암색을 회색 계열로 씁니다.
 
 ![Neovim 미리보기](assets/preview.jpg)
 
@@ -18,12 +18,15 @@
 ```
 
 ```lua
-vim.cmd.colorscheme 'korean-temple'
+vim.cmd.colorscheme 'korean-temple' -- 다크
+vim.cmd.colorscheme 'korean-temple-sky' -- 라이트
 ```
 
 Neovim 0.10 이상이 필요합니다. lualine은 `theme = 'auto'`로 자동 적용됩니다.
 
 ## 색
+
+### 다크: `korean-temple`
 
 | 역할 | 색 | 출처 |
 | --- | --- | --- |
@@ -39,7 +42,24 @@ Neovim 0.10 이상이 필요합니다. lualine은 `theme = 'auto'`로 자동 적
 | 타입 | `#d4a628` | 황토 |
 | 상수 | `#e38b3e` | 나무 |
 
-본문 대비는 7~9:1, 강조색은 채도 50% 이상, 대비 4.5:1 이상이면서 본문보다 낮게 유지합니다.
+### 라이트: `korean-temple-sky`
+
+| 역할 | 색 | 출처 |
+| --- | --- | --- |
+| 배경 | `#e4ecf8` | 옅은 하늘 |
+| 선택 영역 | `#b8d5fc` | 하늘 |
+| 메뉴 선택 | `#a8caf8` | 밝은 하늘 |
+| 상태줄 | `#dee1e5` | 햇빛 받은 해수관음상 |
+| 본문 | `#394152` | 먹 |
+| 주석 | `#67696f` | 그늘진 해수관음상 |
+| 키워드 | `#ac382a` | 붉은 기둥 |
+| 문자열 | `#376e20` | 소나무 |
+| 속성 | `#096d6a` | 단청 청록 |
+| 함수 | `#2559b0` | 짙은 하늘 |
+| 타입 | `#706306` | 황토 |
+| 상수 | `#955205` | 나무 |
+
+두 테마 모두 본문 대비는 7~9:1, 강조색 대비는 4.5:1 이상이면서 본문보다 낮게 유지합니다.
 
 ## 옵션
 
@@ -53,7 +73,11 @@ require('korean-temple').setup {
 
 ## Ghostty
 
-`extras/ghostty/korean-temple`을 `~/.config/ghostty/themes/`에 복사하고 `theme = korean-temple`로 설정합니다.
+`extras/ghostty/korean-temple`과 `extras/ghostty/korean-temple-sky`를 `~/.config/ghostty/themes/`에 복사하고 `theme = korean-temple` 또는 `theme = korean-temple-sky`로 설정합니다. 시스템 화면 모드를 따라가려면 다음과 같이 씁니다.
+
+```ini
+theme = light:korean-temple-sky,dark:korean-temple
+```
 
 미리보기처럼 반투명하게 쓰려면 아래 설정을 더합니다.
 
@@ -65,10 +89,11 @@ background-blur-radius = 30
 
 ## omp
 
-`extras/omp/korean-temple.json`을 `~/.omp/agent/themes/`에 복사하고 테마를 바꿉니다.
+`extras/omp/korean-temple.json`과 `extras/omp/korean-temple-sky.json`을 `~/.omp/agent/themes/`에 복사하고 테마를 바꿉니다.
 
 ```sh
 omp config set theme.dark korean-temple
+omp config set theme.light korean-temple-sky
 ```
 
 ## 테스트

@@ -62,9 +62,19 @@ local function between(value, low, high, label)
   assert(value >= low and value <= high, ('%s: %.2f not in %.2f..%.2f'):format(label, value, low, high))
 end
 
-local function load(options)
+local function load(options, name)
   require('korean-temple').setup(options)
-  vim.cmd.colorscheme 'korean-temple'
+  vim.cmd.colorscheme(name or 'korean-temple')
+end
+
+local function each_theme(check)
+  return function()
+    for _, name in ipairs { 'korean-temple', 'korean-temple-sky' } do
+      load(nil, name)
+      local ok, err = pcall(check, name)
+      assert(ok, name .. ': ' .. tostring(err))
+    end
+  end
 end
 
 local cases = {
@@ -75,6 +85,48 @@ local cases = {
       load()
       assert(vim.g.colors_name == 'korean-temple', 'colors_name is ' .. tostring(vim.g.colors_name))
       assert(vim.o.background == 'dark', 'background is ' .. vim.o.background)
+    end,
+  },
+  {
+    'activates the light theme from a dark background',
+    function()
+      load()
+      load(nil, 'korean-temple-sky')
+      assert(vim.g.colors_name == 'korean-temple-sky', 'colors_name is ' .. tostring(vim.g.colors_name))
+      assert(vim.o.background == 'light', 'background is ' .. vim.o.background)
+    end,
+  },
+  {
+    'restores the dark theme after the light theme',
+    function()
+      load()
+      local before = hl 'Normal'
+      load(nil, 'korean-temple-sky')
+      load()
+      assert(vim.deep_equal(hl 'Normal', before), 'Normal kept light colors')
+      assert(vim.o.background == 'dark', 'background is ' .. vim.o.background)
+    end,
+  },
+  {
+    'sets selections apart from the light background',
+    function()
+      load(nil, 'korean-temple-sky')
+      local bg = hl('Normal').bg
+      for _, name in ipairs { 'Visual', 'PmenuSel' } do
+        between(distance(hl(name).bg, bg), 0.07, 1, name)
+      end
+    end,
+  },
+  {
+    'keeps accents legible on the light cursor line and status line',
+    function()
+      load(nil, 'korean-temple-sky')
+      local palette = require('korean-temple.palette').get 'korean-temple-sky'
+      for _, surface in ipairs { 'CursorLine', 'StatusLine' } do
+        for _, name in ipairs(accents) do
+          between(contrast(palette[name], hl(surface).bg), 4.5, 21, surface .. ' ' .. name)
+        end
+      end
     end,
   },
   {
@@ -103,29 +155,27 @@ local cases = {
   },
   {
     'keeps body text readable without glare',
-    function()
-      load()
+    each_theme(function()
       local normal = hl 'Normal'
       between(contrast(normal.fg, normal.bg), 7, 9, 'Normal')
-    end,
+    end),
   },
   {
     'keeps accents legible and no louder than body text',
-    function()
-      load()
+    each_theme(function(theme)
       local normal = hl 'Normal'
-      local palette = require('korean-temple.palette').get()
+      local palette = require('korean-temple.palette').get(theme)
       local ceiling = contrast(normal.fg, normal.bg)
       for _, name in ipairs(accents) do
         between(contrast(palette[name], normal.bg), 4.5, ceiling, name)
       end
       between(contrast(hl('Comment').fg, normal.bg), 4, 5.5, 'Comment')
-    end,
+    end),
   },
   {
     'keeps accents distinguishable from each other',
-    function()
-      local palette = require('korean-temple.palette').get()
+    each_theme(function(theme)
+      local palette = require('korean-temple.palette').get(theme)
       for i, a in ipairs(accents) do
         for j = i + 1, #accents do
           local b = accents[j]
@@ -133,19 +183,18 @@ local cases = {
           assert(gap >= 0.05, ('%s/%s: %.3f'):format(a, b, gap))
         end
       end
-    end,
+    end),
   },
   {
     'keeps body text readable on selection, search and diff backgrounds',
-    function()
-      load()
+    each_theme(function()
       local fg = hl('Normal').fg
       for _, name in ipairs { 'CursorLine', 'Visual', 'Search', 'IncSearch', 'PmenuSel', 'DiffAdd', 'DiffChange', 'DiffDelete', 'DiffText' } do
         local group = hl(name)
         assert(group.bg, name .. ' has no background')
         between(contrast(group.fg or fg, group.bg), 4.5, 21, name)
       end
-    end,
+    end),
   },
   {
     'links only to groups that exist',
@@ -194,11 +243,10 @@ local cases = {
   },
   {
     'matches the terminal and Ghostty palettes',
-    function()
-      load()
-      local palette = require('korean-temple.palette').get()
+    each_theme(function(theme)
+      local palette = require('korean-temple.palette').get(theme)
       local ghostty, ansi = {}, {}
-      for line in io.lines(root .. '/extras/ghostty/korean-temple') do
+      for line in io.lines(root .. '/extras/ghostty/' .. theme) do
         local index, color = line:match '^palette = (%d+)=(#%x+)$'
         if index then
           ansi[tonumber(index)] = color
@@ -215,15 +263,14 @@ local cases = {
         local expected = vim.g['terminal_color_' .. index]
         assert(expected and ansi[index] == expected, ('color %d: %s ~= %s'):format(index, ansi[index], expected))
       end
-    end,
+    end),
   },
   {
     'provides an omp theme built only from the shared palette',
-    function()
-      load()
-      local palette = require('korean-temple.palette').get()
-      local theme = vim.json.decode(table.concat(vim.fn.readfile(root .. '/extras/omp/korean-temple.json'), '\n'))
-      assert(theme.name == 'korean-temple', 'name is ' .. tostring(theme.name))
+    each_theme(function(theme_name)
+      local palette = require('korean-temple.palette').get(theme_name)
+      local theme = vim.json.decode(table.concat(vim.fn.readfile(root .. '/extras/omp/' .. theme_name .. '.json'), '\n'))
+      assert(theme.name == theme_name, 'name is ' .. tostring(theme.name))
       for name, color in pairs(theme.vars) do
         assert(palette[name] == color, ('%s: %s ~= %s'):format(name, color, tostring(palette[name])))
       end
@@ -241,17 +288,17 @@ local cases = {
       end
       between(contrast(color 'toolDiffAdded', color 'toolSuccessBg'), 4, 21, 'toolDiffAdded')
       between(contrast(color 'toolDiffRemoved', color 'toolSuccessBg'), 3.5, 21, 'toolDiffRemoved')
-    end,
+    end),
   },
   {
     'provides a lualine theme with readable mode sections',
-    function()
-      local theme = require 'lualine.themes.korean-temple'
+    each_theme(function(theme_name)
+      local theme = require('lualine.themes.' .. theme_name)
       for _, mode in ipairs { 'normal', 'insert', 'visual', 'replace', 'command', 'terminal' } do
         local section = theme[mode].a
         between(contrast(section.fg, section.bg), 4.5, 21, mode)
       end
-    end,
+    end),
   },
 }
 

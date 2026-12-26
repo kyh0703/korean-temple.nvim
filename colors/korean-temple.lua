@@ -1,1 +1,1 @@
-require('korean-temple').load()
+require('korean-temple').load('korean-temple', 'dark')

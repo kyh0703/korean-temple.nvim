@@ -2,7 +2,7 @@
 
 English | [한국어](README.ko.md)
 
-A dark Neovim colorscheme inspired by a Korean temple. The background is the jade green of *dancheong*, the painted woodwork under temple eaves, and the text is the color of courtyard sand.
+A Neovim colorscheme inspired by a Korean temple, in dark and light. The dark background is the jade green of *dancheong*, the painted woodwork under temple eaves, and the text is the color of courtyard sand. The light theme takes its colors from Naksansa, a temple on the east coast: the sky for the background and the granite Haesu Gwaneum statue for the grays.
 
 ![Neovim preview](assets/preview.jpg)
 
@@ -18,12 +18,15 @@ A dark Neovim colorscheme inspired by a Korean temple. The background is the jad
 ```
 
 ```lua
-vim.cmd.colorscheme 'korean-temple'
+vim.cmd.colorscheme 'korean-temple' -- dark
+vim.cmd.colorscheme 'korean-temple-sky' -- light
 ```
 
 Requires Neovim 0.10 or later. Lualine picks up the theme automatically with `theme = 'auto'`.
 
 ## Colors
+
+### Dark: `korean-temple`
 
 | Role | Color | Inspired by |
 | --- | --- | --- |
@@ -39,7 +42,24 @@ Requires Neovim 0.10 or later. Lualine picks up the theme automatically with `th
 | Types | `#d4a628` | Ochre |
 | Constants | `#e38b3e` | Wood |
 
-Body text keeps a contrast ratio between 7:1 and 9:1. Accents stay at 50% saturation or higher and at least 4.5:1, but never louder than the body text.
+### Light: `korean-temple-sky`
+
+| Role | Color | Inspired by |
+| --- | --- | --- |
+| Background | `#e4ecf8` | Pale sky |
+| Selection | `#b8d5fc` | Sky |
+| Menu selection | `#a8caf8` | Bright sky |
+| Status line | `#dee1e5` | Sunlit statue |
+| Text | `#394152` | Ink |
+| Comments | `#67696f` | Shaded statue |
+| Keywords | `#ac382a` | Red pillars |
+| Strings | `#376e20` | Pine |
+| Properties | `#096d6a` | Dancheong teal |
+| Functions | `#2559b0` | Deep sky |
+| Types | `#706306` | Ochre |
+| Constants | `#955205` | Wood |
+
+In both themes, body text keeps a contrast ratio between 7:1 and 9:1, and accents stay at 4.5:1 or higher but never louder than the body text.
 
 ## Options
 
@@ -53,7 +73,11 @@ require('korean-temple').setup {
 
 ## Ghostty
 
-Copy `extras/ghostty/korean-temple` to `~/.config/ghostty/themes/` and set `theme = korean-temple`.
+Copy `extras/ghostty/korean-temple` and `extras/ghostty/korean-temple-sky` to `~/.config/ghostty/themes/` and set `theme = korean-temple` or `theme = korean-temple-sky`. To follow the system appearance:
+
+```ini
+theme = light:korean-temple-sky,dark:korean-temple
+```
 
 For the translucent look in the preview, add:
 
@@ -65,10 +89,11 @@ background-blur-radius = 30
 
 ## omp
 
-Copy `extras/omp/korean-temple.json` to `~/.omp/agent/themes/` and switch the theme:
+Copy `extras/omp/korean-temple.json` and `extras/omp/korean-temple-sky.json` to `~/.omp/agent/themes/` and switch the themes:
 
 ```sh
 omp config set theme.dark korean-temple
+omp config set theme.light korean-temple-sky
 ```
 
 ## Tests
