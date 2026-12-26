@@ -4,7 +4,11 @@
 
 한국 절(Korean temple)의 색에서 따온 Neovim 컬러스킴입니다. 다크와 라이트가 있습니다. 다크는 단청의 옥색을 배경으로, 마당의 모래색을 본문으로 씁니다. 라이트는 동해안의 절 낙산사에서 색을 가져와 하늘을 배경으로, 해수관음상의 화강암색을 회색 계열로 씁니다.
 
-![Neovim 미리보기](assets/preview.jpg)
+![Neovim 다크 미리보기](assets/preview.jpg)
+
+![Neovim 라이트 미리보기](assets/preview-light.jpg)
+
+라이트 미리보기 배경: 교육나무, [낙산사 해수관음상 07](https://commons.wikimedia.org/wiki/File:%EB%82%99%EC%82%B0%EC%82%AC_%ED%95%B4%EC%88%98%EA%B4%80%EC%9D%8C%EC%83%81_07.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0). 사진을 자르고 편집기 창을 얹었습니다.
 
 ## 설치
 
