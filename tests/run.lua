@@ -97,6 +97,18 @@ local cases = {
     end,
   },
   {
+    'leaves a matching background unpinned for terminal detection',
+    function()
+      for name, background in pairs { ['korean-temple'] = 'dark', ['korean-temple-sky'] = 'light' } do
+        vim.o.background = background
+        local before = vim.api.nvim_get_option_info2('background', {}).last_set_sid
+        load(nil, name)
+        local after = vim.api.nvim_get_option_info2('background', {}).last_set_sid
+        assert(after == before, ('%s took over background: %d -> %d'):format(name, before, after))
+      end
+    end,
+  },
+  {
     'restores the dark theme after the light theme',
     function()
       load()

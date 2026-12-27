@@ -42,7 +42,9 @@ function M.load(name, background)
   local highlights = require('korean-temple.groups').get(colors, options)
   options.on_highlights(highlights, colors)
 
-  vim.o.background = background
+  if vim.o.background ~= background then
+    vim.o.background = background
+  end
   vim.cmd 'highlight clear'
   vim.o.termguicolors = true
   vim.g.colors_name = name
