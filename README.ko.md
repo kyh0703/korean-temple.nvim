@@ -1,4 +1,4 @@
-# korean-temple.nvim
+# Korean Temple
 
 [English](README.md) | 한국어
 
