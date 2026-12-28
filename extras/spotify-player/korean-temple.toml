@@ -1,0 +1,43 @@
+[[themes]]
+name = "korean-temple"
+
+[themes.palette]
+background = "#052c21"
+foreground = "#c4b79c"
+black = "#042017"
+red = "#d97356"
+green = "#91b334"
+yellow = "#d4a628"
+blue = "#5ba9e0"
+magenta = "#db78a1"
+cyan = "#34b9a7"
+white = "#a59a7f"
+bright_black = "#7e958c"
+bright_red = "#d97356"
+bright_green = "#91b334"
+bright_yellow = "#d4a628"
+bright_blue = "#5ba9e0"
+bright_magenta = "#db78a1"
+bright_cyan = "#34b9a7"
+bright_white = "#c4b79c"
+
+[themes.component_style]
+block_title = { fg = "#d4a628", modifiers = ["Bold"] }
+border = { fg = "#276854" }
+playback_status = { fg = "#34b9a7", modifiers = ["Bold"] }
+playback_track = { fg = "#5ba9e0", modifiers = ["Bold"] }
+playback_artists = { fg = "#34b9a7" }
+playback_album = { fg = "#d4a628" }
+playback_genres = { fg = "#7e958c", modifiers = ["Italic"] }
+playback_metadata = { fg = "#7e958c" }
+playback_progress_bar = { bg = "#0e4937", fg = "#91b334" }
+playback_progress_bar_unfilled = { bg = "#0e4937" }
+current_playing = { fg = "#91b334", modifiers = ["Bold"] }
+page_desc = { fg = "#34b9a7", modifiers = ["Bold"] }
+playlist_desc = { fg = "#7e958c" }
+table_header = { fg = "#5ba9e0" }
+selection = { fg = "#c4b79c", bg = "#0e4937", modifiers = ["Bold"] }
+like = { fg = "#d97356" }
+lyrics_played = { fg = "#7e958c" }
+lyrics_playing = { fg = "#91b334", modifiers = ["Bold"] }
+visualization = { low = "#5ba9e0", mid = "#91b334", high = "#d97356" }

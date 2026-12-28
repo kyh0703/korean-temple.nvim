@@ -1,0 +1,116 @@
+"attribute" = "magenta"
+"type" = "yellow"
+"constructor" = "yellow"
+"constant" = "orange"
+"constant.builtin" = "violet"
+"constant.character" = "green"
+"constant.character.escape" = "orange"
+"string" = "green"
+"string.regexp" = "orange"
+"string.special.url" = { fg = "blue", underline = { style = "line" } }
+"comment" = { fg = "comment", modifiers = ["italic"] }
+"variable" = "fg"
+"variable.builtin" = "violet"
+"variable.other.member" = "cyan"
+"label" = "cyan"
+"punctuation" = "fg_dim"
+"punctuation.special" = "orange"
+"keyword" = "red"
+"keyword.control.import" = "magenta"
+"keyword.directive" = "magenta"
+"operator" = "fg_dim"
+"function" = "blue"
+"function.macro" = "magenta"
+"function.special" = "magenta"
+"tag" = "red"
+"namespace" = "yellow"
+"special" = "cyan"
+"markup.heading" = { fg = "red", modifiers = ["bold"] }
+"markup.list" = "orange"
+"markup.bold" = { modifiers = ["bold"] }
+"markup.italic" = { modifiers = ["italic"] }
+"markup.strikethrough" = { modifiers = ["crossed_out"] }
+"markup.link" = "blue"
+"markup.link.url" = { fg = "blue", underline = { style = "line" } }
+"markup.quote" = { fg = "fg_dim", modifiers = ["italic"] }
+"markup.raw" = "green"
+"diff.plus" = "green"
+"diff.delta" = "yellow"
+"diff.minus" = "red"
+
+"ui.background" = { bg = "bg" }
+"ui.background.separator" = "border"
+"ui.text" = "fg"
+"ui.text.focus" = { bg = "bg_select", modifiers = ["bold"] }
+"ui.text.inactive" = "comment"
+"ui.text.info" = "fg"
+"ui.text.directory" = "blue"
+"ui.cursor" = { fg = "bg", bg = "fg_dim" }
+"ui.cursor.primary" = { fg = "bg", bg = "fg" }
+"ui.cursor.match" = { fg = "cyan", bg = "bg_visual", modifiers = ["bold"] }
+"ui.cursorline.primary" = { bg = "bg_line" }
+"ui.cursorcolumn.primary" = { bg = "bg_line" }
+"ui.selection" = { bg = "bg_visual" }
+"ui.highlight" = { bg = "bg_visual" }
+"ui.gutter" = "gutter"
+"ui.linenr" = "gutter"
+"ui.linenr.selected" = { fg = "orange", modifiers = ["bold"] }
+"ui.statusline" = { fg = "fg_dim", bg = "bg_dark" }
+"ui.statusline.inactive" = { fg = "comment", bg = "bg_dark" }
+"ui.statusline.normal" = { fg = "bg", bg = "blue", modifiers = ["bold"] }
+"ui.statusline.insert" = { fg = "bg", bg = "green", modifiers = ["bold"] }
+"ui.statusline.select" = { fg = "bg", bg = "magenta", modifiers = ["bold"] }
+"ui.bufferline" = { fg = "comment", bg = "bg_dark" }
+"ui.bufferline.active" = { fg = "yellow", bg = "bg", modifiers = ["bold"] }
+"ui.popup" = { fg = "fg", bg = "bg_float" }
+"ui.window" = "border"
+"ui.help" = { fg = "fg", bg = "bg_float" }
+"ui.menu" = { fg = "fg", bg = "bg_float" }
+"ui.menu.selected" = { bg = "bg_select", modifiers = ["bold"] }
+"ui.menu.scroll" = { fg = "border", bg = "bg_line" }
+"ui.picker.header.column" = { fg = "fg_dim" }
+"ui.picker.header.column.active" = { fg = "yellow", modifiers = ["bold"] }
+"ui.virtual.ruler" = { bg = "bg_line" }
+"ui.virtual.whitespace" = "border"
+"ui.virtual.indent-guide" = "bg_visual"
+"ui.virtual.inlay-hint" = { fg = "comment", modifiers = ["italic"] }
+"ui.virtual.wrap" = "gutter"
+"ui.virtual.jump-label" = { fg = "bg", bg = "orange", modifiers = ["bold"] }
+"ui.debug.breakpoint" = "red"
+"ui.debug.active" = "yellow"
+
+"error" = "red"
+"warning" = "orange"
+"info" = "blue"
+"hint" = "cyan"
+"diagnostic.error" = { underline = { color = "red", style = "curl" } }
+"diagnostic.warning" = { underline = { color = "orange", style = "curl" } }
+"diagnostic.info" = { underline = { color = "blue", style = "curl" } }
+"diagnostic.hint" = { underline = { color = "cyan", style = "curl" } }
+"diagnostic.unnecessary" = "comment"
+"diagnostic.deprecated" = { modifiers = ["crossed_out"] }
+
+[palette]
+bg_dark = "#042017"
+bg = "#052c21"
+bg_float = "#073527"
+bg_line = "#093b2c"
+bg_visual = "#0e4937"
+bg_select = "#11533f"
+border = "#276854"
+fg = "#c4b79c"
+fg_dim = "#a59a7f"
+comment = "#7e958c"
+gutter = "#477e6d"
+red = "#d97356"
+orange = "#e38b3e"
+yellow = "#d4a628"
+green = "#91b334"
+cyan = "#34b9a7"
+blue = "#5ba9e0"
+violet = "#9d8fe3"
+magenta = "#db78a1"
+diff_add = "#14431b"
+diff_change = "#163341"
+diff_delete = "#3b1b16"
+diff_text = "#1d465d"

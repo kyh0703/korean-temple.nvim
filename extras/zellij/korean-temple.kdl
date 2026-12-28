@@ -1,0 +1,128 @@
+themes {
+  korean-temple {
+    text_unselected {
+      base 196 183 156
+      background 4 32 23
+      emphasis_0 227 139 62
+      emphasis_1 52 185 167
+      emphasis_2 145 179 52
+      emphasis_3 157 143 227
+    }
+    text_selected {
+      base 196 183 156
+      background 14 73 55
+      emphasis_0 227 139 62
+      emphasis_1 52 185 167
+      emphasis_2 145 179 52
+      emphasis_3 157 143 227
+    }
+    ribbon_selected {
+      base 5 44 33
+      background 212 166 40
+      emphasis_0 4 32 23
+      emphasis_1 9 59 44
+      emphasis_2 14 73 55
+      emphasis_3 7 53 39
+    }
+    ribbon_unselected {
+      base 196 183 156
+      background 14 73 55
+      emphasis_0 227 139 62
+      emphasis_1 52 185 167
+      emphasis_2 145 179 52
+      emphasis_3 157 143 227
+    }
+    ribbon_hover {
+      base 196 183 156
+      background 17 83 63
+      emphasis_0 227 139 62
+      emphasis_1 52 185 167
+      emphasis_2 145 179 52
+      emphasis_3 157 143 227
+    }
+    table_title {
+      base 212 166 40
+      background 4 32 23
+      emphasis_0 227 139 62
+      emphasis_1 52 185 167
+      emphasis_2 145 179 52
+      emphasis_3 157 143 227
+    }
+    table_cell_selected {
+      base 196 183 156
+      background 14 73 55
+      emphasis_0 227 139 62
+      emphasis_1 52 185 167
+      emphasis_2 145 179 52
+      emphasis_3 157 143 227
+    }
+    table_cell_unselected {
+      base 196 183 156
+      background 4 32 23
+      emphasis_0 227 139 62
+      emphasis_1 52 185 167
+      emphasis_2 145 179 52
+      emphasis_3 157 143 227
+    }
+    list_selected {
+      base 196 183 156
+      background 14 73 55
+      emphasis_0 227 139 62
+      emphasis_1 52 185 167
+      emphasis_2 145 179 52
+      emphasis_3 157 143 227
+    }
+    list_unselected {
+      base 196 183 156
+      background 4 32 23
+      emphasis_0 227 139 62
+      emphasis_1 52 185 167
+      emphasis_2 145 179 52
+      emphasis_3 157 143 227
+    }
+    frame_selected {
+      base 52 185 167
+      background 0
+      emphasis_0 227 139 62
+      emphasis_1 52 185 167
+      emphasis_2 157 143 227
+      emphasis_3 145 179 52
+    }
+    frame_highlight {
+      base 227 139 62
+      background 0
+      emphasis_0 157 143 227
+      emphasis_1 227 139 62
+      emphasis_2 227 139 62
+      emphasis_3 227 139 62
+    }
+    exit_code_success {
+      base 145 179 52
+      background 0
+      emphasis_0 52 185 167
+      emphasis_1 196 183 156
+      emphasis_2 157 143 227
+      emphasis_3 91 169 224
+    }
+    exit_code_error {
+      base 217 115 86
+      background 0
+      emphasis_0 212 166 40
+      emphasis_1 227 139 62
+      emphasis_2 157 143 227
+      emphasis_3 52 185 167
+    }
+    multiplayer_user_colors {
+      player_1 219 120 161
+      player_2 91 169 224
+      player_3 157 143 227
+      player_4 212 166 40
+      player_5 52 185 167
+      player_6 227 139 62
+      player_7 145 179 52
+      player_8 217 115 86
+      player_9 196 183 156
+      player_10 126 149 140
+    }
+  }
+}

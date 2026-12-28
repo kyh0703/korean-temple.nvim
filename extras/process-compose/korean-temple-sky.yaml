@@ -1,0 +1,36 @@
+style:
+  name: "korean-temple-sky"
+  body:
+    fgColor: "#394152"
+    bgColor: "#e4ecf8"
+    secondaryTextColor: "#706306"
+    tertiaryTextColor: "#096d6a"
+    borderColor: "#a9abaf"
+  stat_table:
+    keyFgColor: "#706306"
+    valueFgColor: "#394152"
+    logoColor: "#ac382a"
+  proc_table:
+    fgColor: "#2559b0"
+    fgWarning: "#955205"
+    fgPending: "#67696f"
+    fgCompleted: "#376e20"
+    fgError: "#ac382a"
+    headerFgColor: "#706306"
+  help:
+    fgColor: "#535660"
+    keyColor: "#955205"
+    hlColor: "#376e20"
+    categoryFgColor: "#6b4cad"
+  dialog:
+    fgColor: "#394152"
+    bgColor: "#edf3fb"
+    contrastBgColor: "#a8caf8"
+    attentionBgColor: "#f9d2cc"
+    buttonFgColor: "#394152"
+    buttonBgColor: "#b8d5fc"
+    buttonFocusFgColor: "#e4ecf8"
+    buttonFocusBgColor: "#096d6a"
+    labelFgColor: "#706306"
+    fieldFgColor: "#394152"
+    fieldBgColor: "#b8d5fc"

@@ -1,0 +1,13 @@
+[/]
+visible-name='korean-temple'
+use-theme-colors=false
+background-color='#052c21'
+foreground-color='#c4b79c'
+bold-color-same-as-fg=true
+cursor-colors-set=true
+cursor-background-color='#c4b79c'
+cursor-foreground-color='#052c21'
+highlight-colors-set=true
+highlight-background-color='#0e4937'
+highlight-foreground-color='#c4b79c'
+palette=['#042017', '#d97356', '#91b334', '#d4a628', '#5ba9e0', '#db78a1', '#34b9a7', '#a59a7f', '#7e958c', '#d97356', '#91b334', '#d4a628', '#5ba9e0', '#db78a1', '#34b9a7', '#c4b79c']

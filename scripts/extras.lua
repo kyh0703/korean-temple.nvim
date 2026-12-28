@@ -21,6 +21,18 @@ local function write(path, text)
   file:close()
 end
 
+local formats = {
+  [''] = function(color)
+    return color
+  end,
+  bare = function(color)
+    return color:sub(2)
+  end,
+  rgb = function(color)
+    return ('%d %d %d'):format(tonumber(color:sub(2, 3), 16), tonumber(color:sub(4, 5), 16), tonumber(color:sub(6, 7), 16))
+  end,
+}
+
 local stale = 0
 for template in vim.fs.dir(root .. '/templates') do
   local source = assert(read(root .. '/templates/' .. template), template)
@@ -29,8 +41,11 @@ for template in vim.fs.dir(root .. '/templates') do
     local values = palette.get(name)
     values.name = name
     values.background = background
-    local output = source:gsub('%${([%w_]+)}', function(key)
-      return values[key] or error(('%s: unknown color %s'):format(template, key), 0)
+    local output = source:gsub('%${([%w_]+):?(%a*)}', function(key, format)
+      if not values[key] or not formats[format] then
+        error(('%s: unknown color %s %s'):format(template, key, format), 0)
+      end
+      return formats[format](values[key])
     end)
     local path = ('extras/%s/%s%s'):format(tool, name, extension)
     if read(root .. '/' .. path) ~= output then

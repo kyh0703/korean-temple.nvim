@@ -1,0 +1,23 @@
+{
+  "name": "korean-temple",
+  "background": "#052c21",
+  "foreground": "#c4b79c",
+  "cursorColor": "#c4b79c",
+  "selectionBackground": "#0e4937",
+  "black": "#042017",
+  "red": "#d97356",
+  "green": "#91b334",
+  "yellow": "#d4a628",
+  "blue": "#5ba9e0",
+  "purple": "#db78a1",
+  "cyan": "#34b9a7",
+  "white": "#a59a7f",
+  "brightBlack": "#7e958c",
+  "brightRed": "#d97356",
+  "brightGreen": "#91b334",
+  "brightYellow": "#d4a628",
+  "brightBlue": "#5ba9e0",
+  "brightPurple": "#db78a1",
+  "brightCyan": "#34b9a7",
+  "brightWhite": "#c4b79c"
+}

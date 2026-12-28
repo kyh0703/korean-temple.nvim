@@ -1,0 +1,128 @@
+themes {
+  ${name} {
+    text_unselected {
+      base ${fg:rgb}
+      background ${bg_dark:rgb}
+      emphasis_0 ${orange:rgb}
+      emphasis_1 ${cyan:rgb}
+      emphasis_2 ${green:rgb}
+      emphasis_3 ${violet:rgb}
+    }
+    text_selected {
+      base ${fg:rgb}
+      background ${bg_visual:rgb}
+      emphasis_0 ${orange:rgb}
+      emphasis_1 ${cyan:rgb}
+      emphasis_2 ${green:rgb}
+      emphasis_3 ${violet:rgb}
+    }
+    ribbon_selected {
+      base ${bg:rgb}
+      background ${yellow:rgb}
+      emphasis_0 ${bg_dark:rgb}
+      emphasis_1 ${bg_line:rgb}
+      emphasis_2 ${bg_visual:rgb}
+      emphasis_3 ${bg_float:rgb}
+    }
+    ribbon_unselected {
+      base ${fg:rgb}
+      background ${bg_visual:rgb}
+      emphasis_0 ${orange:rgb}
+      emphasis_1 ${cyan:rgb}
+      emphasis_2 ${green:rgb}
+      emphasis_3 ${violet:rgb}
+    }
+    ribbon_hover {
+      base ${fg:rgb}
+      background ${bg_select:rgb}
+      emphasis_0 ${orange:rgb}
+      emphasis_1 ${cyan:rgb}
+      emphasis_2 ${green:rgb}
+      emphasis_3 ${violet:rgb}
+    }
+    table_title {
+      base ${yellow:rgb}
+      background ${bg_dark:rgb}
+      emphasis_0 ${orange:rgb}
+      emphasis_1 ${cyan:rgb}
+      emphasis_2 ${green:rgb}
+      emphasis_3 ${violet:rgb}
+    }
+    table_cell_selected {
+      base ${fg:rgb}
+      background ${bg_visual:rgb}
+      emphasis_0 ${orange:rgb}
+      emphasis_1 ${cyan:rgb}
+      emphasis_2 ${green:rgb}
+      emphasis_3 ${violet:rgb}
+    }
+    table_cell_unselected {
+      base ${fg:rgb}
+      background ${bg_dark:rgb}
+      emphasis_0 ${orange:rgb}
+      emphasis_1 ${cyan:rgb}
+      emphasis_2 ${green:rgb}
+      emphasis_3 ${violet:rgb}
+    }
+    list_selected {
+      base ${fg:rgb}
+      background ${bg_visual:rgb}
+      emphasis_0 ${orange:rgb}
+      emphasis_1 ${cyan:rgb}
+      emphasis_2 ${green:rgb}
+      emphasis_3 ${violet:rgb}
+    }
+    list_unselected {
+      base ${fg:rgb}
+      background ${bg_dark:rgb}
+      emphasis_0 ${orange:rgb}
+      emphasis_1 ${cyan:rgb}
+      emphasis_2 ${green:rgb}
+      emphasis_3 ${violet:rgb}
+    }
+    frame_selected {
+      base ${cyan:rgb}
+      background 0
+      emphasis_0 ${orange:rgb}
+      emphasis_1 ${cyan:rgb}
+      emphasis_2 ${violet:rgb}
+      emphasis_3 ${green:rgb}
+    }
+    frame_highlight {
+      base ${orange:rgb}
+      background 0
+      emphasis_0 ${violet:rgb}
+      emphasis_1 ${orange:rgb}
+      emphasis_2 ${orange:rgb}
+      emphasis_3 ${orange:rgb}
+    }
+    exit_code_success {
+      base ${green:rgb}
+      background 0
+      emphasis_0 ${cyan:rgb}
+      emphasis_1 ${fg:rgb}
+      emphasis_2 ${violet:rgb}
+      emphasis_3 ${blue:rgb}
+    }
+    exit_code_error {
+      base ${red:rgb}
+      background 0
+      emphasis_0 ${yellow:rgb}
+      emphasis_1 ${orange:rgb}
+      emphasis_2 ${violet:rgb}
+      emphasis_3 ${cyan:rgb}
+    }
+    multiplayer_user_colors {
+      player_1 ${magenta:rgb}
+      player_2 ${blue:rgb}
+      player_3 ${violet:rgb}
+      player_4 ${yellow:rgb}
+      player_5 ${cyan:rgb}
+      player_6 ${orange:rgb}
+      player_7 ${green:rgb}
+      player_8 ${red:rgb}
+      player_9 ${fg:rgb}
+      player_10 ${comment:rgb}
+    }
+  }
+}

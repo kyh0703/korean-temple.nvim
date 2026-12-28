@@ -1,0 +1,13 @@
+[/]
+visible-name='${name}'
+use-theme-colors=false
+background-color='${bg}'
+foreground-color='${fg}'
+bold-color-same-as-fg=true
+cursor-colors-set=true
+cursor-background-color='${fg}'
+cursor-foreground-color='${bg}'
+highlight-colors-set=true
+highlight-background-color='${bg_visual}'
+highlight-foreground-color='${fg}'
+palette=['${bg_dark}', '${red}', '${green}', '${yellow}', '${blue}', '${magenta}', '${cyan}', '${fg_dim}', '${comment}', '${red}', '${green}', '${yellow}', '${blue}', '${magenta}', '${cyan}', '${fg}']

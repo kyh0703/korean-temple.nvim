@@ -1,0 +1,11 @@
+[Scheme]
+Name=${name}
+ColorBackground=${bg}
+ColorForeground=${fg}
+ColorCursorUseDefault=FALSE
+ColorCursor=${fg}
+ColorCursorForeground=${bg}
+ColorSelectionUseDefault=FALSE
+ColorSelectionBackground=${bg_visual}
+ColorSelection=${fg}
+ColorPalette=${bg_dark};${red};${green};${yellow};${blue};${magenta};${cyan};${fg_dim};${comment};${red};${green};${yellow};${blue};${magenta};${cyan};${fg}

@@ -1,0 +1,11 @@
+[Scheme]
+Name=korean-temple-sky
+ColorBackground=#e4ecf8
+ColorForeground=#394152
+ColorCursorUseDefault=FALSE
+ColorCursor=#394152
+ColorCursorForeground=#e4ecf8
+ColorSelectionUseDefault=FALSE
+ColorSelectionBackground=#b8d5fc
+ColorSelection=#394152
+ColorPalette=#dee1e5;#ac382a;#376e20;#706306;#2559b0;#a3386a;#096d6a;#535660;#67696f;#ac382a;#376e20;#706306;#2559b0;#a3386a;#096d6a;#394152

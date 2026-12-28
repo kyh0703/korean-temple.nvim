@@ -1,0 +1,85 @@
+div.internal-vimium-hint-marker {
+  background: #706306;
+  border-color: #e4ecf8;
+}
+
+div.internal-vimium-hint-marker span {
+  color: #e4ecf8;
+  text-shadow: none;
+}
+
+div.internal-vimium-hint-marker > .matchingCharacter {
+  color: #b8d5fc;
+}
+
+#vomnibar {
+  background: #edf3fb;
+  border-color: #a9abaf;
+  color: #394152;
+}
+
+#vomnibar-search-area {
+  border-bottom-color: #a9abaf;
+}
+
+#vomnibar input {
+  background-color: #e4ecf8;
+  border: 1px solid #a9abaf;
+  box-shadow: none;
+  color: #394152;
+}
+
+#vomnibar input::selection {
+  background-color: #b8d5fc;
+  color: #394152;
+}
+
+#vomnibar li {
+  border-bottom-color: #b8d5fc;
+}
+
+#vomnibar li.selected {
+  background-color: #b8d5fc;
+}
+
+#vomnibar li .source {
+  color: #67696f;
+}
+
+#vomnibar li .url {
+  color: #2559b0;
+}
+
+#vomnibar li em,
+#vomnibar li .title {
+  color: #394152;
+}
+
+#vomnibar li .match,
+#vomnibar li em .match,
+#vomnibar li .title .match {
+  color: #955205;
+}
+
+#hud-container {
+  background-color: #edf3fb;
+  border-color: #a9abaf;
+  color: #394152;
+}
+
+#hud-body {
+  background-color: #edf3fb;
+}
+
+#search-area {
+  color: #394152;
+}
+
+#hud.hud-find {
+  background-color: #e4ecf8;
+  border-color: #a9abaf;
+}
+
+span#hud-match-count {
+  color: #67696f;
+}

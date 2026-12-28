@@ -1,0 +1,23 @@
+{
+  "name": "${name}",
+  "background": "${bg}",
+  "foreground": "${fg}",
+  "cursorColor": "${fg}",
+  "selectionBackground": "${bg_visual}",
+  "black": "${bg_dark}",
+  "red": "${red}",
+  "green": "${green}",
+  "yellow": "${yellow}",
+  "blue": "${blue}",
+  "purple": "${magenta}",
+  "cyan": "${cyan}",
+  "white": "${fg_dim}",
+  "brightBlack": "${comment}",
+  "brightRed": "${red}",
+  "brightGreen": "${green}",
+  "brightYellow": "${yellow}",
+  "brightBlue": "${blue}",
+  "brightPurple": "${magenta}",
+  "brightCyan": "${cyan}",
+  "brightWhite": "${fg}"
+}

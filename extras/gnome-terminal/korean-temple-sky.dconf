@@ -1,0 +1,13 @@
+[/]
+visible-name='korean-temple-sky'
+use-theme-colors=false
+background-color='#e4ecf8'
+foreground-color='#394152'
+bold-color-same-as-fg=true
+cursor-colors-set=true
+cursor-background-color='#394152'
+cursor-foreground-color='#e4ecf8'
+highlight-colors-set=true
+highlight-background-color='#b8d5fc'
+highlight-foreground-color='#394152'
+palette=['#dee1e5', '#ac382a', '#376e20', '#706306', '#2559b0', '#a3386a', '#096d6a', '#535660', '#67696f', '#ac382a', '#376e20', '#706306', '#2559b0', '#a3386a', '#096d6a', '#394152']

@@ -1,0 +1,36 @@
+style:
+  name: "korean-temple"
+  body:
+    fgColor: "#c4b79c"
+    bgColor: "#052c21"
+    secondaryTextColor: "#d4a628"
+    tertiaryTextColor: "#34b9a7"
+    borderColor: "#276854"
+  stat_table:
+    keyFgColor: "#d4a628"
+    valueFgColor: "#c4b79c"
+    logoColor: "#d97356"
+  proc_table:
+    fgColor: "#5ba9e0"
+    fgWarning: "#e38b3e"
+    fgPending: "#7e958c"
+    fgCompleted: "#91b334"
+    fgError: "#d97356"
+    headerFgColor: "#d4a628"
+  help:
+    fgColor: "#a59a7f"
+    keyColor: "#e38b3e"
+    hlColor: "#91b334"
+    categoryFgColor: "#9d8fe3"
+  dialog:
+    fgColor: "#c4b79c"
+    bgColor: "#073527"
+    contrastBgColor: "#11533f"
+    attentionBgColor: "#3b1b16"
+    buttonFgColor: "#c4b79c"
+    buttonBgColor: "#0e4937"
+    buttonFocusFgColor: "#052c21"
+    buttonFocusBgColor: "#34b9a7"
+    labelFgColor: "#d4a628"
+    fieldFgColor: "#c4b79c"
+    fieldBgColor: "#0e4937"

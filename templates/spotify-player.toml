@@ -1,0 +1,43 @@
+[[themes]]
+name = "${name}"
+
+[themes.palette]
+background = "${bg}"
+foreground = "${fg}"
+black = "${bg_dark}"
+red = "${red}"
+green = "${green}"
+yellow = "${yellow}"
+blue = "${blue}"
+magenta = "${magenta}"
+cyan = "${cyan}"
+white = "${fg_dim}"
+bright_black = "${comment}"
+bright_red = "${red}"
+bright_green = "${green}"
+bright_yellow = "${yellow}"
+bright_blue = "${blue}"
+bright_magenta = "${magenta}"
+bright_cyan = "${cyan}"
+bright_white = "${fg}"
+
+[themes.component_style]
+block_title = { fg = "${yellow}", modifiers = ["Bold"] }
+border = { fg = "${border}" }
+playback_status = { fg = "${cyan}", modifiers = ["Bold"] }
+playback_track = { fg = "${blue}", modifiers = ["Bold"] }
+playback_artists = { fg = "${cyan}" }
+playback_album = { fg = "${yellow}" }
+playback_genres = { fg = "${comment}", modifiers = ["Italic"] }
+playback_metadata = { fg = "${comment}" }
+playback_progress_bar = { bg = "${bg_visual}", fg = "${green}" }
+playback_progress_bar_unfilled = { bg = "${bg_visual}" }
+current_playing = { fg = "${green}", modifiers = ["Bold"] }
+page_desc = { fg = "${cyan}", modifiers = ["Bold"] }
+playlist_desc = { fg = "${comment}" }
+table_header = { fg = "${blue}" }
+selection = { fg = "${fg}", bg = "${bg_visual}", modifiers = ["Bold"] }
+like = { fg = "${red}" }
+lyrics_played = { fg = "${comment}" }
+lyrics_playing = { fg = "${green}", modifiers = ["Bold"] }
+visualization = { low = "${blue}", mid = "${green}", high = "${red}" }

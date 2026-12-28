@@ -83,6 +83,23 @@ end
 
 local ansi_names = { 'black', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'white' }
 
+local function numbered_colors(text, pattern)
+  local ansi = {}
+  for index, color in ('\n' .. text):gmatch(pattern) do
+    ansi[tonumber(index)] = color
+  end
+  return ansi
+end
+
+local function listed_colors(text)
+  local ansi, index = {}, 0
+  for color in text:gmatch '#%x+' do
+    ansi[index] = color
+    index = index + 1
+  end
+  return ansi
+end
+
 local terminals = {
   ghostty = function(theme)
     local text, ansi = read_extra('ghostty/' .. theme), {}
@@ -119,6 +136,57 @@ local terminals = {
       end
     end
     return ansi, text:match '\nbackground = "(#%x+)"', text:match '\nforeground = "(#%x+)"'
+  end,
+  foot = function(theme)
+    local text, ansi = read_extra('foot/' .. theme .. '.ini'), {}
+    assert(text:match '^%[colors%-(%a+)%]' == vim.o.background, 'foot section does not match the background')
+    for offset, key in pairs { [0] = 'regular', [8] = 'bright' } do
+      for index, color in text:gmatch('\n' .. key .. '(%d)=(%x+)') do
+        ansi[offset + tonumber(index)] = '#' .. color
+      end
+    end
+    return ansi, '#' .. text:match '\nbackground=(%x+)', '#' .. text:match '\nforeground=(%x+)'
+  end,
+  ['gnome-terminal'] = function(theme)
+    local text = read_extra('gnome-terminal/' .. theme .. '.dconf')
+    return listed_colors(text:match '\npalette=([^\n]*)'), text:match "\nbackground%-color='(#%x+)'", text:match "\nforeground%-color='(#%x+)'"
+  end,
+  ['spotify-player'] = function(theme)
+    local text, ansi = read_extra('spotify-player/' .. theme .. '.toml'), {}
+    for offset, prefix in pairs { [0] = '', [8] = 'bright_' } do
+      for index, name in ipairs(ansi_names) do
+        ansi[offset + index - 1] = text:match('\n' .. prefix .. name .. ' = "(#%x+)"')
+      end
+    end
+    return ansi, text:match '\nbackground = "(#%x+)"', text:match '\nforeground = "(#%x+)"'
+  end,
+  terminator = function(theme)
+    local text = read_extra('terminator/' .. theme .. '.conf')
+    return listed_colors(text:match 'palette = ([^\n]*)'), text:match 'background_color = "(#%x+)"', text:match 'foreground_color = "(#%x+)"'
+  end,
+  termux = function(theme)
+    local text = read_extra('termux/' .. theme .. '.properties')
+    return numbered_colors(text, '\ncolor(%d+)=(#%x+)'), text:match 'background=(#%x+)', text:match 'foreground=(#%x+)'
+  end,
+  tilix = function(theme)
+    local scheme = vim.json.decode(read_extra('tilix/' .. theme .. '.json'))
+    return listed_colors(table.concat(scheme.palette)), scheme['background-color'], scheme['foreground-color']
+  end,
+  ['windows-terminal'] = function(theme)
+    local scheme, ansi = vim.json.decode(read_extra('windows-terminal/' .. theme .. '.json')), {}
+    for index, name in ipairs { 'black', 'red', 'green', 'yellow', 'blue', 'purple', 'cyan', 'white' } do
+      ansi[index - 1] = scheme[name]
+      ansi[index + 7] = scheme['bright' .. name:sub(1, 1):upper() .. name:sub(2)]
+    end
+    return ansi, scheme.background, scheme.foreground
+  end,
+  ['xfce4-terminal'] = function(theme)
+    local text = read_extra('xfce4-terminal/' .. theme .. '.theme')
+    return listed_colors(text:match '\nColorPalette=([^\n]*)'), text:match '\nColorBackground=(#%x+)', text:match '\nColorForeground=(#%x+)'
+  end,
+  xresources = function(theme)
+    local text = read_extra('xresources/' .. theme .. '.Xresources')
+    return numbered_colors(text, '\n%*color(%d+): (#%x+)'), text:match '%*background: (#%x+)', text:match '%*foreground: (#%x+)'
   end,
 }
 
@@ -319,6 +387,33 @@ local cases = {
       local result = vim.system({ vim.v.progpath, '-l', root .. '/scripts/extras.lua', '--check' }, { text = true }):wait()
       assert(result.code == 0, vim.trim(result.stdout .. result.stderr):gsub('\n', ' '))
     end,
+  },
+  {
+    'uses only palette colors in every extra',
+    each_theme(function(theme)
+      local allowed = {}
+      for _, color in pairs(require('korean-temple.palette').get(theme)) do
+        allowed[color] = true
+        allowed[('%d %d %d'):format(tonumber(color:sub(2, 3), 16), tonumber(color:sub(4, 5), 16), tonumber(color:sub(6, 7), 16))] = true
+      end
+      local tools = 0
+      for tool in vim.fs.dir(root .. '/extras') do
+        local path = vim.fn.glob(root .. '/extras/' .. tool .. '/' .. theme .. '{,.*}', true, true)[1]
+        assert(path, tool .. ' has no ' .. theme)
+        local text = table.concat(vim.fn.readfile(path), '\n')
+        for color in text:gmatch '#%x%x%x%x%x%x' do
+          assert(allowed[color], ('%s uses %s'):format(tool, color))
+        end
+        if tool == 'zellij' then
+          for color in text:gmatch ' (%d+ %d+ %d+)\n' do
+            assert(allowed[color], ('%s uses %s'):format(tool, color))
+          end
+        end
+        assert(not text:find('${', 1, true), tool .. ' has an unfilled placeholder')
+        tools = tools + 1
+      end
+      assert(tools > 30, 'only ' .. tools .. ' tools')
+    end),
   },
   {
     'gives delta the editor diff colors through git config',

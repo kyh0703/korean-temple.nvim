@@ -1,0 +1,31 @@
+{
+  "name": "${name}",
+  "comment": "Inspired by a Korean temple",
+  "use-theme-colors": false,
+  "background-color": "${bg}",
+  "foreground-color": "${fg}",
+  "use-cursor-color": true,
+  "cursor-background-color": "${fg}",
+  "cursor-foreground-color": "${bg}",
+  "use-highlight-color": true,
+  "highlight-background-color": "${bg_visual}",
+  "highlight-foreground-color": "${fg}",
+  "palette": [
+    "${bg_dark}",
+    "${red}",
+    "${green}",
+    "${yellow}",
+    "${blue}",
+    "${magenta}",
+    "${cyan}",
+    "${fg_dim}",
+    "${comment}",
+    "${red}",
+    "${green}",
+    "${yellow}",
+    "${blue}",
+    "${magenta}",
+    "${cyan}",
+    "${fg}"
+  ]
+}

@@ -1,0 +1,30 @@
+# name: '${name}'
+# preferred_background: ${bg:bare}
+
+fish_color_normal ${fg:bare}
+fish_color_command ${blue:bare}
+fish_color_keyword ${red:bare}
+fish_color_quote ${green:bare}
+fish_color_redirection ${cyan:bare}
+fish_color_end ${orange:bare}
+fish_color_error ${red:bare}
+fish_color_param ${fg:bare}
+fish_color_option ${cyan:bare}
+fish_color_comment ${comment:bare}
+fish_color_operator ${fg_dim:bare}
+fish_color_escape ${orange:bare}
+fish_color_autosuggestion ${comment:bare}
+fish_color_cancel ${red:bare}
+fish_color_cwd ${yellow:bare}
+fish_color_user ${cyan:bare}
+fish_color_host ${blue:bare}
+fish_color_host_remote ${orange:bare}
+fish_color_status ${red:bare}
+fish_color_selection --background=${bg_visual:bare}
+fish_color_search_match --background=${bg_visual:bare}
+fish_color_valid_path --underline
+fish_pager_color_progress ${comment:bare}
+fish_pager_color_prefix ${orange:bare}
+fish_pager_color_completion ${fg:bare}
+fish_pager_color_description ${comment:bare}
+fish_pager_color_selected_background --background=${bg_visual:bare}

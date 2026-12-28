@@ -1,0 +1,36 @@
+style:
+  name: "${name}"
+  body:
+    fgColor: "${fg}"
+    bgColor: "${bg}"
+    secondaryTextColor: "${yellow}"
+    tertiaryTextColor: "${cyan}"
+    borderColor: "${border}"
+  stat_table:
+    keyFgColor: "${yellow}"
+    valueFgColor: "${fg}"
+    logoColor: "${red}"
+  proc_table:
+    fgColor: "${blue}"
+    fgWarning: "${orange}"
+    fgPending: "${comment}"
+    fgCompleted: "${green}"
+    fgError: "${red}"
+    headerFgColor: "${yellow}"
+  help:
+    fgColor: "${fg_dim}"
+    keyColor: "${orange}"
+    hlColor: "${green}"
+    categoryFgColor: "${violet}"
+  dialog:
+    fgColor: "${fg}"
+    bgColor: "${bg_float}"
+    contrastBgColor: "${bg_select}"
+    attentionBgColor: "${diff_delete}"
+    buttonFgColor: "${fg}"
+    buttonBgColor: "${bg_visual}"
+    buttonFocusFgColor: "${bg}"
+    buttonFocusBgColor: "${cyan}"
+    labelFgColor: "${yellow}"
+    fieldFgColor: "${fg}"
+    fieldBgColor: "${bg_visual}"

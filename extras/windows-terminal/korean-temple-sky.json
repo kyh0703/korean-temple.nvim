@@ -1,0 +1,23 @@
+{
+  "name": "korean-temple-sky",
+  "background": "#e4ecf8",
+  "foreground": "#394152",
+  "cursorColor": "#394152",
+  "selectionBackground": "#b8d5fc",
+  "black": "#dee1e5",
+  "red": "#ac382a",
+  "green": "#376e20",
+  "yellow": "#706306",
+  "blue": "#2559b0",
+  "purple": "#a3386a",
+  "cyan": "#096d6a",
+  "white": "#535660",
+  "brightBlack": "#67696f",
+  "brightRed": "#ac382a",
+  "brightGreen": "#376e20",
+  "brightYellow": "#706306",
+  "brightBlue": "#2559b0",
+  "brightPurple": "#a3386a",
+  "brightCyan": "#096d6a",
+  "brightWhite": "#394152"
+}

@@ -1,0 +1,85 @@
+div.internal-vimium-hint-marker {
+  background: ${yellow};
+  border-color: ${bg};
+}
+
+div.internal-vimium-hint-marker span {
+  color: ${bg};
+  text-shadow: none;
+}
+
+div.internal-vimium-hint-marker > .matchingCharacter {
+  color: ${bg_visual};
+}
+
+#vomnibar {
+  background: ${bg_float};
+  border-color: ${border};
+  color: ${fg};
+}
+
+#vomnibar-search-area {
+  border-bottom-color: ${border};
+}
+
+#vomnibar input {
+  background-color: ${bg};
+  border: 1px solid ${border};
+  box-shadow: none;
+  color: ${fg};
+}
+
+#vomnibar input::selection {
+  background-color: ${bg_visual};
+  color: ${fg};
+}
+
+#vomnibar li {
+  border-bottom-color: ${bg_visual};
+}
+
+#vomnibar li.selected {
+  background-color: ${bg_visual};
+}
+
+#vomnibar li .source {
+  color: ${comment};
+}
+
+#vomnibar li .url {
+  color: ${blue};
+}
+
+#vomnibar li em,
+#vomnibar li .title {
+  color: ${fg};
+}
+
+#vomnibar li .match,
+#vomnibar li em .match,
+#vomnibar li .title .match {
+  color: ${orange};
+}
+
+#hud-container {
+  background-color: ${bg_float};
+  border-color: ${border};
+  color: ${fg};
+}
+
+#hud-body {
+  background-color: ${bg_float};
+}
+
+#search-area {
+  color: ${fg};
+}
+
+#hud.hud-find {
+  background-color: ${bg};
+  border-color: ${border};
+}
+
+span#hud-match-count {
+  color: ${comment};
+}
