@@ -1,0 +1,37 @@
+[metadata]
+name = "korean-temple"
+
+[colors]
+background = "#052c21"
+foreground = "#c4b79c"
+cursor_bg = "#c4b79c"
+cursor_border = "#c4b79c"
+cursor_fg = "#052c21"
+selection_bg = "#0e4937"
+selection_fg = "#c4b79c"
+split = "#276854"
+ansi = ["#042017", "#d97356", "#91b334", "#d4a628", "#5ba9e0", "#db78a1", "#34b9a7", "#a59a7f"]
+brights = ["#7e958c", "#d97356", "#91b334", "#d4a628", "#5ba9e0", "#db78a1", "#34b9a7", "#c4b79c"]
+
+[colors.tab_bar]
+background = "#042017"
+
+[colors.tab_bar.active_tab]
+bg_color = "#052c21"
+fg_color = "#d4a628"
+
+[colors.tab_bar.inactive_tab]
+bg_color = "#042017"
+fg_color = "#a59a7f"
+
+[colors.tab_bar.inactive_tab_hover]
+bg_color = "#093b2c"
+fg_color = "#c4b79c"
+
+[colors.tab_bar.new_tab]
+bg_color = "#042017"
+fg_color = "#a59a7f"
+
+[colors.tab_bar.new_tab_hover]
+bg_color = "#093b2c"
+fg_color = "#c4b79c"

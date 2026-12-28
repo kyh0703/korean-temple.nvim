@@ -1,0 +1,37 @@
+[metadata]
+name = "korean-temple-sky"
+
+[colors]
+background = "#e4ecf8"
+foreground = "#394152"
+cursor_bg = "#394152"
+cursor_border = "#394152"
+cursor_fg = "#e4ecf8"
+selection_bg = "#b8d5fc"
+selection_fg = "#394152"
+split = "#a9abaf"
+ansi = ["#dee1e5", "#ac382a", "#376e20", "#706306", "#2559b0", "#a3386a", "#096d6a", "#535660"]
+brights = ["#67696f", "#ac382a", "#376e20", "#706306", "#2559b0", "#a3386a", "#096d6a", "#394152"]
+
+[colors.tab_bar]
+background = "#dee1e5"
+
+[colors.tab_bar.active_tab]
+bg_color = "#e4ecf8"
+fg_color = "#706306"
+
+[colors.tab_bar.inactive_tab]
+bg_color = "#dee1e5"
+fg_color = "#535660"
+
+[colors.tab_bar.inactive_tab_hover]
+bg_color = "#dce5f2"
+fg_color = "#394152"
+
+[colors.tab_bar.new_tab]
+bg_color = "#dee1e5"
+fg_color = "#535660"
+
+[colors.tab_bar.new_tab_hover]
+bg_color = "#dce5f2"
+fg_color = "#394152"

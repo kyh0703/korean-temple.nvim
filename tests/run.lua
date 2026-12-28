@@ -77,6 +77,51 @@ local function each_theme(check)
   end
 end
 
+local function read_extra(path)
+  return table.concat(vim.fn.readfile(root .. '/extras/' .. path), '\n')
+end
+
+local ansi_names = { 'black', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'white' }
+
+local terminals = {
+  ghostty = function(theme)
+    local text, ansi = read_extra('ghostty/' .. theme), {}
+    for index, color in text:gmatch 'palette = (%d+)=(#%x+)' do
+      ansi[tonumber(index)] = color
+    end
+    return ansi, text:match '\nbackground = (#%x+)', text:match '\nforeground = (#%x+)'
+  end,
+  kitty = function(theme)
+    local text, ansi = '\n' .. read_extra('kitty/' .. theme .. '.conf'), {}
+    for index, color in text:gmatch '\ncolor(%d+) (#%x+)' do
+      ansi[tonumber(index)] = color
+    end
+    return ansi, text:match '\nbackground (#%x+)', text:match '\nforeground (#%x+)'
+  end,
+  alacritty = function(theme)
+    local text, ansi = read_extra('alacritty/' .. theme .. '.toml'), {}
+    for offset, section in pairs { [0] = 'normal', [8] = 'bright' } do
+      local body = text:match('%[colors%.' .. section .. '%]\n([^%[]*)')
+      for index, name in ipairs(ansi_names) do
+        ansi[offset + index - 1] = body:match(name .. ' = "(#%x+)"')
+      end
+    end
+    local primary = text:match '%[colors%.primary%]\n([^%[]*)'
+    return ansi, primary:match 'background = "(#%x+)"', primary:match 'foreground = "(#%x+)"'
+  end,
+  wezterm = function(theme)
+    local text, ansi = read_extra('wezterm/' .. theme .. '.toml'), {}
+    for offset, key in pairs { [0] = 'ansi', [8] = 'brights' } do
+      local index = offset
+      for color in text:match('\n' .. key .. ' = %[([^%]]*)%]'):gmatch '#%x+' do
+        ansi[index] = color
+        index = index + 1
+      end
+    end
+    return ansi, text:match '\nbackground = "(#%x+)"', text:match '\nforeground = "(#%x+)"'
+  end,
+}
+
 local cases = {
   {
     'activates as a dark colorscheme even from a light background',
@@ -254,26 +299,38 @@ local cases = {
     end,
   },
   {
-    'matches the terminal and Ghostty palettes',
+    'gives every terminal the same colors as the Neovim terminal',
     each_theme(function(theme)
       local palette = require('korean-temple.palette').get(theme)
-      local ghostty, ansi = {}, {}
-      for line in io.lines(root .. '/extras/ghostty/' .. theme) do
-        local index, color = line:match '^palette = (%d+)=(#%x+)$'
-        if index then
-          ansi[tonumber(index)] = color
-        else
-          local key, value = line:match '^([%w-]+) = (#%x+)$'
-          if key then
-            ghostty[key] = value
-          end
+      for terminal, parse in pairs(terminals) do
+        local ansi, background, foreground = parse(theme)
+        assert(background == palette.bg, terminal .. ' background differs')
+        assert(foreground == palette.fg, terminal .. ' foreground differs')
+        for index = 0, 15 do
+          local expected = vim.g['terminal_color_' .. index]
+          assert(expected and ansi[index] == expected, ('%s color %d: %s ~= %s'):format(terminal, index, ansi[index], expected))
         end
       end
-      assert(ghostty.background == palette.bg, 'background differs')
-      assert(ghostty.foreground == palette.fg, 'foreground differs')
-      for index = 0, 15 do
-        local expected = vim.g['terminal_color_' .. index]
-        assert(expected and ansi[index] == expected, ('color %d: %s ~= %s'):format(index, ansi[index], expected))
+    end),
+  },
+  {
+    'keeps the extras up to date with the palette',
+    function()
+      local result = vim.system({ vim.v.progpath, '-l', root .. '/scripts/extras.lua', '--check' }, { text = true }):wait()
+      assert(result.code == 0, vim.trim(result.stdout .. result.stderr):gsub('\n', ' '))
+    end,
+  },
+  {
+    'keeps fzf rows readable on their backgrounds',
+    each_theme(function(theme)
+      local colors = {}
+      for key, color in read_extra('fzf/' .. theme .. '.sh'):gmatch '([%w+-]+):(#%x+)' do
+        colors[key] = color
+      end
+      for _, pair in ipairs { { 'fg', 'bg' }, { 'hl', 'bg' }, { 'fg+', 'bg+' }, { 'hl+', 'bg+' }, { 'pointer', 'bg+' }, { 'query', 'bg' }, { 'prompt', 'bg' } } do
+        local fg, bg = colors[pair[1]], colors[pair[2]]
+        assert(fg and bg, pair[1] .. ' or ' .. pair[2] .. ' is missing')
+        between(contrast(fg, bg), 4.5, 21, pair[1])
       end
     end),
   },
@@ -281,7 +338,7 @@ local cases = {
     'provides an omp theme built only from the shared palette',
     each_theme(function(theme_name)
       local palette = require('korean-temple.palette').get(theme_name)
-      local theme = vim.json.decode(table.concat(vim.fn.readfile(root .. '/extras/omp/' .. theme_name .. '.json'), '\n'))
+      local theme = vim.json.decode(read_extra('omp/' .. theme_name .. '.json'))
       assert(theme.name == theme_name, 'name is ' .. tostring(theme.name))
       for name, color in pairs(theme.vars) do
         assert(palette[name] == color, ('%s: %s ~= %s'):format(name, color, tostring(palette[name])))

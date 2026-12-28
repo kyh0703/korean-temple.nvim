@@ -1,0 +1,28 @@
+gui:
+  theme:
+    activeBorderColor:
+      - "${cyan}"
+      - bold
+    inactiveBorderColor:
+      - "${border}"
+    searchingActiveBorderColor:
+      - "${yellow}"
+      - bold
+    optionsTextColor:
+      - "${blue}"
+    selectedLineBgColor:
+      - "${bg_visual}"
+    inactiveViewSelectedLineBgColor:
+      - "${bg_line}"
+    cherryPickedCommitFgColor:
+      - "${bg}"
+    cherryPickedCommitBgColor:
+      - "${cyan}"
+    markedBaseCommitFgColor:
+      - "${bg}"
+    markedBaseCommitBgColor:
+      - "${yellow}"
+    unstagedChangesColor:
+      - "${red}"
+    defaultFgColor:
+      - "${fg}"

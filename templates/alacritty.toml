@@ -1,0 +1,39 @@
+[colors.primary]
+background = "${bg}"
+foreground = "${fg}"
+
+[colors.cursor]
+text = "${bg}"
+cursor = "${fg}"
+
+[colors.selection]
+text = "${fg}"
+background = "${bg_visual}"
+
+[colors.search.matches]
+foreground = "${bg}"
+background = "${yellow}"
+
+[colors.search.focused_match]
+foreground = "${bg}"
+background = "${orange}"
+
+[colors.normal]
+black = "${bg_dark}"
+red = "${red}"
+green = "${green}"
+yellow = "${yellow}"
+blue = "${blue}"
+magenta = "${magenta}"
+cyan = "${cyan}"
+white = "${fg_dim}"
+
+[colors.bright]
+black = "${comment}"
+red = "${red}"
+green = "${green}"
+yellow = "${yellow}"
+blue = "${blue}"
+magenta = "${magenta}"
+cyan = "${cyan}"
+white = "${fg}"

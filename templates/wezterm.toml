@@ -1,0 +1,37 @@
+[metadata]
+name = "${name}"
+
+[colors]
+background = "${bg}"
+foreground = "${fg}"
+cursor_bg = "${fg}"
+cursor_border = "${fg}"
+cursor_fg = "${bg}"
+selection_bg = "${bg_visual}"
+selection_fg = "${fg}"
+split = "${border}"
+ansi = ["${bg_dark}", "${red}", "${green}", "${yellow}", "${blue}", "${magenta}", "${cyan}", "${fg_dim}"]
+brights = ["${comment}", "${red}", "${green}", "${yellow}", "${blue}", "${magenta}", "${cyan}", "${fg}"]
+
+[colors.tab_bar]
+background = "${bg_dark}"
+
+[colors.tab_bar.active_tab]
+bg_color = "${bg}"
+fg_color = "${yellow}"
+
+[colors.tab_bar.inactive_tab]
+bg_color = "${bg_dark}"
+fg_color = "${fg_dim}"
+
+[colors.tab_bar.inactive_tab_hover]
+bg_color = "${bg_line}"
+fg_color = "${fg}"
+
+[colors.tab_bar.new_tab]
+bg_color = "${bg_dark}"
+fg_color = "${fg_dim}"
+
+[colors.tab_bar.new_tab_hover]
+bg_color = "${bg_line}"
+fg_color = "${fg}"
