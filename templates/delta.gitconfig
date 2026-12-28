@@ -1,0 +1,11 @@
+[delta "${name}"]
+  ${background} = true
+  syntax-theme = ${name}
+  minus-style = syntax "${diff_delete}"
+  plus-style = syntax "${diff_add}"
+  line-numbers-minus-style = "${red}"
+  line-numbers-plus-style = "${green}"
+  line-numbers-zero-style = "${comment}"
+  file-style = "${blue}" bold
+  file-decoration-style = "${border}" ul
+  hunk-header-decoration-style = "${border}" box

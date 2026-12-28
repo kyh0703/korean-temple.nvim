@@ -321,6 +321,22 @@ local cases = {
     end,
   },
   {
+    'gives delta the editor diff colors through git config',
+    each_theme(function(theme)
+      local function get(key)
+        local file = root .. '/extras/delta/' .. theme .. '.gitconfig'
+        local result = vim.system({ 'git', 'config', '--file', file, '--get', ('delta.%s.%s'):format(theme, key) }, { text = true }):wait()
+        return vim.trim(result.stdout)
+      end
+      assert(get(vim.o.background) == 'true', 'not marked as ' .. vim.o.background)
+      assert(get 'syntax-theme' == theme, 'syntax-theme is ' .. get 'syntax-theme')
+      for key, group in pairs { ['minus-style'] = 'DiffDelete', ['plus-style'] = 'DiffAdd' } do
+        local expected = ('syntax #%06x'):format(hl(group).bg)
+        assert(get(key) == expected, ('%s: %s ~= %s'):format(key, get(key), expected))
+      end
+    end),
+  },
+  {
     'keeps fzf rows readable on their backgrounds',
     each_theme(function(theme)
       local colors = {}

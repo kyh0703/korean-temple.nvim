@@ -1,0 +1,11 @@
+[delta "korean-temple"]
+  dark = true
+  syntax-theme = korean-temple
+  minus-style = syntax "#3b1b16"
+  plus-style = syntax "#14431b"
+  line-numbers-minus-style = "#d97356"
+  line-numbers-plus-style = "#91b334"
+  line-numbers-zero-style = "#7e958c"
+  file-style = "#5ba9e0" bold
+  file-decoration-style = "#276854" ul
+  hunk-header-decoration-style = "#276854" box

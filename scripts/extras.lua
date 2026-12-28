@@ -25,9 +25,10 @@ local stale = 0
 for template in vim.fs.dir(root .. '/templates') do
   local source = assert(read(root .. '/templates/' .. template), template)
   local tool, extension = template:match '^([^.]+)(.*)$'
-  for _, name in ipairs { 'korean-temple', 'korean-temple-sky' } do
+  for name, background in pairs { ['korean-temple'] = 'dark', ['korean-temple-sky'] = 'light' } do
     local values = palette.get(name)
     values.name = name
+    values.background = background
     local output = source:gsub('%${([%w_]+)}', function(key)
       return values[key] or error(('%s: unknown color %s'):format(template, key), 0)
     end)
