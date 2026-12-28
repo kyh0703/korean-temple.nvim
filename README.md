@@ -146,7 +146,7 @@ Each tool has a dark `korean-temple` file and a light `korean-temple-sky` file. 
 | Fuzzel | [`extras/fuzzel`](extras/fuzzel) | Copy to `~/.config/fuzzel/` and add `include=~/.config/fuzzel/korean-temple.ini` |
 | Helix | [`extras/helix`](extras/helix) | Copy to `~/.config/helix/themes/` and set `theme = "korean-temple"` |
 | Prism | [`extras/prism`](extras/prism) | Pass it as `theme` to prism-react-renderer |
-| Slack | [`extras/slack`](extras/slack) | Paste the text into the custom theme import in Preferences → Appearance |
+| Slack | [`extras/slack`](extras/slack) | Paste the text into the custom theme import in Preferences → Appearance. For the light file, pick Banana under Slack themes first and leave Darker sidebars off. Slack keeps the light sidebar and messages white |
 | Sublime Text | [`extras/sublime`](extras/sublime) | Copy to `Packages/User/` and select it as the color scheme |
 | Vimium | [`extras/vimium`](extras/vimium) | Paste into `CSS for Vimium UI` in the options |
 | zathura | [`extras/zathura`](extras/zathura) | Copy to `~/.config/zathura/` and add `include korean-temple.zathurarc` |

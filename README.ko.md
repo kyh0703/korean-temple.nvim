@@ -146,7 +146,7 @@ omp config set theme.light korean-temple-sky
 | Fuzzel | [`extras/fuzzel`](extras/fuzzel) | `~/.config/fuzzel/`에 복사하고 `include=~/.config/fuzzel/korean-temple.ini` 추가 |
 | Helix | [`extras/helix`](extras/helix) | `~/.config/helix/themes/`에 복사하고 `theme = "korean-temple"` 설정 |
 | Prism | [`extras/prism`](extras/prism) | prism-react-renderer의 `theme`으로 전달 |
-| Slack | [`extras/slack`](extras/slack) | 환경설정 → 모양의 사용자 지정 테마 가져오기에 붙여넣기 |
+| Slack | [`extras/slack`](extras/slack) | 환경설정 → 모양의 사용자 지정 테마 가져오기에 붙여넣기. 라이트 파일은 Slack 테마에서 Banana를 먼저 고르고 Darker sidebars는 끄기. 라이트의 사이드바와 대화 영역은 Slack이 흰색으로 고정 |
 | Sublime Text | [`extras/sublime`](extras/sublime) | `Packages/User/`에 복사하고 색 구성표로 선택 |
 | Vimium | [`extras/vimium`](extras/vimium) | 옵션의 `CSS for Vimium UI`에 붙여넣기 |
 | zathura | [`extras/zathura`](extras/zathura) | `~/.config/zathura/`에 복사하고 `include korean-temple.zathurarc` 추가 |

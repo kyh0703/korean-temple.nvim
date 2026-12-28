@@ -41,6 +41,7 @@ for template in vim.fs.dir(root .. '/templates') do
     local values = palette.get(name)
     values.name = name
     values.background = background
+    values.navigation = background == 'light' and values.bg or values.bg_dark
     local output = source:gsub('%${([%w_]+):?(%a*)}', function(key, format)
       if not values[key] or not formats[format] then
         error(('%s: unknown color %s %s'):format(template, key, format), 0)
