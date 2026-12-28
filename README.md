@@ -13,6 +13,7 @@ A Neovim colorscheme inspired by a Korean temple, in dark and light. The dark ba
 ```lua
 {
   'kyh0703/korean-temple.nvim',
+  version = '*',
   lazy = false,
   priority = 1000,
   opts = {},

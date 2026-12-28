@@ -13,6 +13,7 @@
 ```lua
 {
   'kyh0703/korean-temple.nvim',
+  version = '*',
   lazy = false,
   priority = 1000,
   opts = {},
