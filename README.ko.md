@@ -107,6 +107,7 @@ omp config set theme.light korean-temple-sky
 | --- | --- | --- |
 | Alacritty | [`extras/alacritty`](extras/alacritty) | `~/.config/alacritty/`에 복사하고 `[general]` 아래에 `import = ["~/.config/alacritty/korean-temple.toml"]` 추가 |
 | bat | [`extras/bat`](extras/bat) | `$(bat --config-dir)/themes/`에 복사하고 `bat cache --build` 실행 후 `--theme=korean-temple` 사용 |
+| delta | [`extras/delta`](extras/delta) | bat 테마를 먼저 설치하고 `~/.config/delta/`에 복사한 뒤, `~/.gitconfig`의 `[include]`에 `path = ~/.config/delta/korean-temple.gitconfig`, `[delta]`에 `features = korean-temple` 추가 |
 | fzf | [`extras/fzf`](extras/fzf) | bash나 zsh 설정에서 `korean-temple.sh`를 `source` |
 | kitty | [`extras/kitty`](extras/kitty) | `~/.config/kitty/`에 복사하고 `include korean-temple.conf` 추가 |
 | lazygit | [`extras/lazygit`](extras/lazygit) | lazygit `config.yml`에 병합 |

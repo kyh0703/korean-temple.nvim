@@ -107,6 +107,7 @@ Each tool has a dark `korean-temple` file and a light `korean-temple-sky` file. 
 | --- | --- | --- |
 | Alacritty | [`extras/alacritty`](extras/alacritty) | Copy to `~/.config/alacritty/` and add `import = ["~/.config/alacritty/korean-temple.toml"]` under `[general]` |
 | bat | [`extras/bat`](extras/bat) | Copy to `$(bat --config-dir)/themes/`, run `bat cache --build`, and use `--theme=korean-temple` |
+| delta | [`extras/delta`](extras/delta) | Install the bat theme, copy to `~/.config/delta/`, then in `~/.gitconfig` set `path = ~/.config/delta/korean-temple.gitconfig` under `[include]` and `features = korean-temple` under `[delta]` |
 | fzf | [`extras/fzf`](extras/fzf) | `source` `korean-temple.sh` from your bash or zsh config |
 | kitty | [`extras/kitty`](extras/kitty) | Copy to `~/.config/kitty/` and add `include korean-temple.conf` |
 | lazygit | [`extras/lazygit`](extras/lazygit) | Merge into your lazygit `config.yml` |
