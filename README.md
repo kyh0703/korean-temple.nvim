@@ -103,16 +103,55 @@ omp config set theme.light korean-temple-sky
 
 Each tool has a dark `korean-temple` file and a light `korean-temple-sky` file. The table shows the dark one.
 
+### Terminals
+
 | Tool | File | Setup |
 | --- | --- | --- |
 | Alacritty | [`extras/alacritty`](extras/alacritty) | Copy to `~/.config/alacritty/` and add `import = ["~/.config/alacritty/korean-temple.toml"]` under `[general]` |
+| foot 1.28+ | [`extras/foot`](extras/foot) | Copy to `~/.config/foot/` and add `include=~/.config/foot/korean-temple.ini`. Include both files to switch between dark and light |
+| GNOME Terminal | [`extras/gnome-terminal`](extras/gnome-terminal) | Create a profile, copy its ID, and run `dconf load /org/gnome/terminal/legacy/profiles:/:<ID>/ < korean-temple.dconf` |
+| kitty | [`extras/kitty`](extras/kitty) | Copy to `~/.config/kitty/` and add `include korean-temple.conf` |
+| Terminator | [`extras/terminator`](extras/terminator) | Merge into `[profiles]` in `~/.config/terminator/config` |
+| Termux | [`extras/termux`](extras/termux) | Copy to `~/.termux/colors.properties` and run `termux-reload-settings` |
+| Tilix | [`extras/tilix`](extras/tilix) | Copy to `~/.config/tilix/schemes/` and select it in the profile colors |
+| WezTerm | [`extras/wezterm`](extras/wezterm) | Copy to `~/.config/wezterm/colors/` and set `config.color_scheme = 'korean-temple'` |
+| Windows Terminal | [`extras/windows-terminal`](extras/windows-terminal) | Add to `schemes` in `settings.json` and set `"colorScheme": "korean-temple"` |
+| Xfce Terminal | [`extras/xfce4-terminal`](extras/xfce4-terminal) | Copy to `~/.local/share/xfce4/terminal/colorschemes/` and select it in the color presets |
+| Xresources | [`extras/xresources`](extras/xresources) | Run `xrdb -merge korean-temple.Xresources` |
+
+### Command line
+
+| Tool | File | Setup |
+| --- | --- | --- |
+| aerc | [`extras/aerc`](extras/aerc) | Copy to `~/.config/aerc/stylesets/` and set `styleset-name=korean-temple` under `[ui]` |
 | bat | [`extras/bat`](extras/bat) | Copy to `$(bat --config-dir)/themes/`, run `bat cache --build`, and use `--theme=korean-temple` |
 | delta | [`extras/delta`](extras/delta) | Install the bat theme, copy to `~/.config/delta/`, then in `~/.gitconfig` set `path = ~/.config/delta/korean-temple.gitconfig` under `[include]` and `features = korean-temple` under `[delta]` |
+| fish | [`extras/fish`](extras/fish) | `source` `korean-temple.fish` from `config.fish` |
+| fish theme | [`extras/fish-theme`](extras/fish-theme) | Or copy to `~/.config/fish/themes/` and run `fish_config theme choose korean-temple` |
 | fzf | [`extras/fzf`](extras/fzf) | `source` `korean-temple.sh` from your bash or zsh config |
-| kitty | [`extras/kitty`](extras/kitty) | Copy to `~/.config/kitty/` and add `include korean-temple.conf` |
+| GitUI | [`extras/gitui`](extras/gitui) | Copy to `~/.config/gitui/` with the matching file from `extras/bat`, and run `gitui -t korean-temple.ron` |
 | lazygit | [`extras/lazygit`](extras/lazygit) | Merge into your lazygit `config.yml` |
+| process-compose | [`extras/process-compose`](extras/process-compose) | Copy to `~/.config/process-compose/theme.yaml` and select `Custom Style` as the theme |
+| spotify-player | [`extras/spotify-player`](extras/spotify-player) | Append to `~/.config/spotify-player/theme.toml` and set `theme = "korean-temple"` in `app.toml` |
 | tmux 3.4+ | [`extras/tmux`](extras/tmux) | Copy to `~/.config/tmux/` and add `source-file ~/.config/tmux/korean-temple.conf` after your own styles |
-| WezTerm | [`extras/wezterm`](extras/wezterm) | Copy to `~/.config/wezterm/colors/` and set `config.color_scheme = 'korean-temple'` |
+| Yazi | [`extras/yazi`](extras/yazi) | Copy to `~/.config/yazi/flavors/korean-temple.yazi/flavor.toml`, add the matching file from `extras/bat` as `tmtheme.xml`, and set `dark = "korean-temple"` under `[flavor]` in `theme.toml` |
+| Zellij | [`extras/zellij`](extras/zellij) | Copy to `~/.config/zellij/themes/` and set `theme "korean-temple"` |
+
+### Editors, desktop and web
+
+| Tool | File | Setup |
+| --- | --- | --- |
+| Discord | [`extras/discord`](extras/discord) | Copy to the BetterDiscord or Vencord themes folder. Use the dark file with a dark Discord theme and the light file with the light one |
+| dunst | [`extras/dunst`](extras/dunst) | Copy to `~/.config/dunst/dunstrc.d/` |
+| Fuzzel | [`extras/fuzzel`](extras/fuzzel) | Copy to `~/.config/fuzzel/` and add `include=~/.config/fuzzel/korean-temple.ini` |
+| Helix | [`extras/helix`](extras/helix) | Copy to `~/.config/helix/themes/` and set `theme = "korean-temple"` |
+| Prism | [`extras/prism`](extras/prism) | Pass it as `theme` to prism-react-renderer |
+| Slack | [`extras/slack`](extras/slack) | Paste the text into the custom theme import in Preferences → Appearance |
+| Sublime Text | [`extras/sublime`](extras/sublime) | Copy to `Packages/User/` and select it as the color scheme |
+| Vimium | [`extras/vimium`](extras/vimium) | Paste into `CSS for Vimium UI` in the options |
+| zathura | [`extras/zathura`](extras/zathura) | Copy to `~/.config/zathura/` and add `include korean-temple.zathurarc` |
+
+### Changing the colors
 
 The files in `extras/` are generated. To change one, edit its template in `templates/` or the palette and run:
 

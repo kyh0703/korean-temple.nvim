@@ -103,16 +103,55 @@ omp config set theme.light korean-temple-sky
 
 도구마다 다크용 `korean-temple` 파일과 라이트용 `korean-temple-sky` 파일이 있습니다. 표는 다크 기준입니다.
 
+### 터미널
+
 | 도구 | 파일 | 설정 |
 | --- | --- | --- |
 | Alacritty | [`extras/alacritty`](extras/alacritty) | `~/.config/alacritty/`에 복사하고 `[general]` 아래에 `import = ["~/.config/alacritty/korean-temple.toml"]` 추가 |
+| foot 1.28 이상 | [`extras/foot`](extras/foot) | `~/.config/foot/`에 복사하고 `include=~/.config/foot/korean-temple.ini` 추가. 두 파일을 모두 넣으면 다크와 라이트를 전환할 수 있음 |
+| GNOME Terminal | [`extras/gnome-terminal`](extras/gnome-terminal) | 프로필을 만들어 ID를 복사한 뒤 `dconf load /org/gnome/terminal/legacy/profiles:/:<ID>/ < korean-temple.dconf` 실행 |
+| kitty | [`extras/kitty`](extras/kitty) | `~/.config/kitty/`에 복사하고 `include korean-temple.conf` 추가 |
+| Terminator | [`extras/terminator`](extras/terminator) | `~/.config/terminator/config`의 `[profiles]`에 병합 |
+| Termux | [`extras/termux`](extras/termux) | `~/.termux/colors.properties`로 복사하고 `termux-reload-settings` 실행 |
+| Tilix | [`extras/tilix`](extras/tilix) | `~/.config/tilix/schemes/`에 복사하고 프로필 색상에서 선택 |
+| WezTerm | [`extras/wezterm`](extras/wezterm) | `~/.config/wezterm/colors/`에 복사하고 `config.color_scheme = 'korean-temple'` 설정 |
+| Windows Terminal | [`extras/windows-terminal`](extras/windows-terminal) | `settings.json`의 `schemes`에 추가하고 `"colorScheme": "korean-temple"` 설정 |
+| Xfce Terminal | [`extras/xfce4-terminal`](extras/xfce4-terminal) | `~/.local/share/xfce4/terminal/colorschemes/`에 복사하고 색상 프리셋에서 선택 |
+| Xresources | [`extras/xresources`](extras/xresources) | `xrdb -merge korean-temple.Xresources` 실행 |
+
+### 명령줄 도구
+
+| 도구 | 파일 | 설정 |
+| --- | --- | --- |
+| aerc | [`extras/aerc`](extras/aerc) | `~/.config/aerc/stylesets/`에 복사하고 `[ui]`에 `styleset-name=korean-temple` 설정 |
 | bat | [`extras/bat`](extras/bat) | `$(bat --config-dir)/themes/`에 복사하고 `bat cache --build` 실행 후 `--theme=korean-temple` 사용 |
 | delta | [`extras/delta`](extras/delta) | bat 테마를 먼저 설치하고 `~/.config/delta/`에 복사한 뒤, `~/.gitconfig`의 `[include]`에 `path = ~/.config/delta/korean-temple.gitconfig`, `[delta]`에 `features = korean-temple` 추가 |
+| fish | [`extras/fish`](extras/fish) | `config.fish`에서 `korean-temple.fish`를 `source` |
+| fish theme | [`extras/fish-theme`](extras/fish-theme) | 또는 `~/.config/fish/themes/`에 복사하고 `fish_config theme choose korean-temple` 실행 |
 | fzf | [`extras/fzf`](extras/fzf) | bash나 zsh 설정에서 `korean-temple.sh`를 `source` |
-| kitty | [`extras/kitty`](extras/kitty) | `~/.config/kitty/`에 복사하고 `include korean-temple.conf` 추가 |
+| GitUI | [`extras/gitui`](extras/gitui) | `extras/bat`의 같은 이름 파일과 함께 `~/.config/gitui/`에 복사하고 `gitui -t korean-temple.ron` 실행 |
 | lazygit | [`extras/lazygit`](extras/lazygit) | lazygit `config.yml`에 병합 |
-| tmux 3.4 이상 | [`extras/tmux`](extras/tmux) | `~/.config/tmux/`에 복사하고 기존 스타일 설정 뒤에 `source-file ~/.config/tmux/korean-temple.conf` 추가 |
-| WezTerm | [`extras/wezterm`](extras/wezterm) | `~/.config/wezterm/colors/`에 복사하고 `config.color_scheme = 'korean-temple'` 설정 |
+| process-compose | [`extras/process-compose`](extras/process-compose) | `~/.config/process-compose/theme.yaml`로 복사하고 테마에서 `Custom Style` 선택 |
+| spotify-player | [`extras/spotify-player`](extras/spotify-player) | `~/.config/spotify-player/theme.toml`에 덧붙이고 `app.toml`에 `theme = "korean-temple"` 설정 |
+| tmux 3.4+ | [`extras/tmux`](extras/tmux) | `~/.config/tmux/`에 복사하고 기존 스타일 설정 뒤에 `source-file ~/.config/tmux/korean-temple.conf` 추가 |
+| Yazi | [`extras/yazi`](extras/yazi) | `~/.config/yazi/flavors/korean-temple.yazi/flavor.toml`로 복사하고 `extras/bat`의 같은 이름 파일을 `tmtheme.xml`로 넣은 뒤, `theme.toml`의 `[flavor]`에 `dark = "korean-temple"` 설정 |
+| Zellij | [`extras/zellij`](extras/zellij) | `~/.config/zellij/themes/`에 복사하고 `theme "korean-temple"` 설정 |
+
+### 에디터·데스크톱·웹
+
+| 도구 | 파일 | 설정 |
+| --- | --- | --- |
+| Discord | [`extras/discord`](extras/discord) | BetterDiscord나 Vencord의 테마 폴더에 복사. 다크 파일은 Discord 다크 테마, 라이트 파일은 라이트 테마와 함께 사용 |
+| dunst | [`extras/dunst`](extras/dunst) | `~/.config/dunst/dunstrc.d/`에 복사 |
+| Fuzzel | [`extras/fuzzel`](extras/fuzzel) | `~/.config/fuzzel/`에 복사하고 `include=~/.config/fuzzel/korean-temple.ini` 추가 |
+| Helix | [`extras/helix`](extras/helix) | `~/.config/helix/themes/`에 복사하고 `theme = "korean-temple"` 설정 |
+| Prism | [`extras/prism`](extras/prism) | prism-react-renderer의 `theme`으로 전달 |
+| Slack | [`extras/slack`](extras/slack) | 환경설정 → 모양의 사용자 지정 테마 가져오기에 붙여넣기 |
+| Sublime Text | [`extras/sublime`](extras/sublime) | `Packages/User/`에 복사하고 색 구성표로 선택 |
+| Vimium | [`extras/vimium`](extras/vimium) | 옵션의 `CSS for Vimium UI`에 붙여넣기 |
+| zathura | [`extras/zathura`](extras/zathura) | `~/.config/zathura/`에 복사하고 `include korean-temple.zathurarc` 추가 |
+
+### 색 바꾸기
 
 `extras/`의 파일은 생성된 결과입니다. 바꾸려면 `templates/`의 템플릿이나 팔레트를 고친 뒤 실행합니다.
 
