@@ -99,6 +99,26 @@ omp config set theme.dark korean-temple
 omp config set theme.light korean-temple-sky
 ```
 
+## 다른 도구
+
+도구마다 다크용 `korean-temple` 파일과 라이트용 `korean-temple-sky` 파일이 있습니다. 표는 다크 기준입니다.
+
+| 도구 | 파일 | 설정 |
+| --- | --- | --- |
+| Alacritty | [`extras/alacritty`](extras/alacritty) | `~/.config/alacritty/`에 복사하고 `[general]` 아래에 `import = ["~/.config/alacritty/korean-temple.toml"]` 추가 |
+| bat | [`extras/bat`](extras/bat) | `$(bat --config-dir)/themes/`에 복사하고 `bat cache --build` 실행 후 `--theme=korean-temple` 사용 |
+| fzf | [`extras/fzf`](extras/fzf) | bash나 zsh 설정에서 `korean-temple.sh`를 `source` |
+| kitty | [`extras/kitty`](extras/kitty) | `~/.config/kitty/`에 복사하고 `include korean-temple.conf` 추가 |
+| lazygit | [`extras/lazygit`](extras/lazygit) | lazygit `config.yml`에 병합 |
+| tmux 3.4 이상 | [`extras/tmux`](extras/tmux) | `~/.config/tmux/`에 복사하고 기존 스타일 설정 뒤에 `source-file ~/.config/tmux/korean-temple.conf` 추가 |
+| WezTerm | [`extras/wezterm`](extras/wezterm) | `~/.config/wezterm/colors/`에 복사하고 `config.color_scheme = 'korean-temple'` 설정 |
+
+`extras/`의 파일은 생성된 결과입니다. 바꾸려면 `templates/`의 템플릿이나 팔레트를 고친 뒤 실행합니다.
+
+```sh
+nvim -l scripts/extras.lua
+```
+
 ## 테스트
 
 ```sh

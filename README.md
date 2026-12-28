@@ -99,6 +99,26 @@ omp config set theme.dark korean-temple
 omp config set theme.light korean-temple-sky
 ```
 
+## Other tools
+
+Each tool has a dark `korean-temple` file and a light `korean-temple-sky` file. The table shows the dark one.
+
+| Tool | File | Setup |
+| --- | --- | --- |
+| Alacritty | [`extras/alacritty`](extras/alacritty) | Copy to `~/.config/alacritty/` and add `import = ["~/.config/alacritty/korean-temple.toml"]` under `[general]` |
+| bat | [`extras/bat`](extras/bat) | Copy to `$(bat --config-dir)/themes/`, run `bat cache --build`, and use `--theme=korean-temple` |
+| fzf | [`extras/fzf`](extras/fzf) | `source` `korean-temple.sh` from your bash or zsh config |
+| kitty | [`extras/kitty`](extras/kitty) | Copy to `~/.config/kitty/` and add `include korean-temple.conf` |
+| lazygit | [`extras/lazygit`](extras/lazygit) | Merge into your lazygit `config.yml` |
+| tmux 3.4+ | [`extras/tmux`](extras/tmux) | Copy to `~/.config/tmux/` and add `source-file ~/.config/tmux/korean-temple.conf` after your own styles |
+| WezTerm | [`extras/wezterm`](extras/wezterm) | Copy to `~/.config/wezterm/colors/` and set `config.color_scheme = 'korean-temple'` |
+
+The files in `extras/` are generated. To change one, edit its template in `templates/` or the palette and run:
+
+```sh
+nvim -l scripts/extras.lua
+```
+
 ## Tests
 
 ```sh
