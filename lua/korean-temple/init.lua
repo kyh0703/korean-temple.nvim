@@ -1,7 +1,7 @@
 local M = {}
 
 local defaults = {
-  transparent = false,
+  transparent = true,
   on_colors = function() end,
   on_highlights = function() end,
 }

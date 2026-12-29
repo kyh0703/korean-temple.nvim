@@ -68,11 +68,13 @@ Neovim 0.10 이상이 필요합니다. lualine은 `theme = 'auto'`로 자동 적
 
 ```lua
 require('korean-temple').setup {
-  transparent = false,
+  transparent = true,
   on_colors = function(colors) end,
   on_highlights = function(highlights, colors) end,
 }
 ```
+
+기본값에서는 터미널 배경이 그대로 보입니다. 터미널에 Korean Temple 테마를 쓰지 않는다면 `transparent = false`로 테마 배경을 칠하세요.
 
 ## Ghostty
 

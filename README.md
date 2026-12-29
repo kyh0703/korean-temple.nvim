@@ -68,11 +68,13 @@ In both themes, body text keeps a contrast ratio between 7:1 and 9:1, and accent
 
 ```lua
 require('korean-temple').setup {
-  transparent = false,
+  transparent = true,
   on_colors = function(colors) end,
   on_highlights = function(highlights, colors) end,
 }
 ```
+
+By default the editor shows your terminal's background. If your terminal does not use a Korean Temple theme, set `transparent = false` to paint the theme's own background.
 
 ## Ghostty
 

@@ -63,7 +63,7 @@ local function between(value, low, high, label)
 end
 
 local function load(options, name)
-  require('korean-temple').setup(options)
+  require('korean-temple').setup(vim.tbl_extend('force', { transparent = false }, options or {}))
   vim.cmd.colorscheme(name or 'korean-temple')
 end
 
@@ -333,11 +333,21 @@ local cases = {
     end,
   },
   {
-    'drops the editor background when transparent',
+    'leaves the editor background to the terminal by default',
     function()
-      load { transparent = true }
-      assert(hl('Normal').bg == nil, 'Normal still has a background')
-      assert(hl('NormalFloat').bg, 'NormalFloat lost its background')
+      for _, name in ipairs { 'korean-temple', 'korean-temple-sky' } do
+        require('korean-temple').setup()
+        vim.cmd.colorscheme(name)
+        assert(hl('Normal').bg == nil, name .. ': Normal still has a background')
+        assert(hl('NormalFloat').bg, name .. ': NormalFloat lost its background')
+      end
+    end,
+  },
+  {
+    'paints the editor background when transparent is off',
+    function()
+      load { transparent = false }
+      assert(hl('Normal').bg == 0x052c21, 'Normal has no jade background')
     end,
   },
   {
