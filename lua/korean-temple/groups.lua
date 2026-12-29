@@ -178,6 +178,7 @@ local function plugins(c)
     NeoTreeGitUntracked = { fg = c.orange },
     NoiceCmdlinePopupBorder = { fg = c.border },
     NoiceCmdlineIcon = { fg = c.yellow },
+    NotifyBackground = { bg = c.bg },
     SnacksIndent = { fg = c.bg_visual },
     SnacksIndentScope = { fg = c.border },
     SnacksPickerMatch = { link = 'PmenuMatch' },

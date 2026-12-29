@@ -344,6 +344,16 @@ local cases = {
     end,
   },
   {
+    'gives nvim-notify a background to blend with by default',
+    function()
+      for name, bg in pairs { ['korean-temple'] = 0x052c21, ['korean-temple-sky'] = 0xe4ecf8 } do
+        require('korean-temple').setup()
+        vim.cmd.colorscheme(name)
+        assert(hl('NotifyBackground').bg == bg, name .. ': NotifyBackground has no theme background')
+      end
+    end,
+  },
+  {
     'paints the editor background when transparent is off',
     function()
       load { transparent = false }
