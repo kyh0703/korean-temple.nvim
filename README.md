@@ -90,15 +90,6 @@ background-opacity-cells = true
 background-blur-radius = 30
 ```
 
-## omp
-
-Copy `extras/omp/korean-temple.json` and `extras/omp/korean-temple-sky.json` to `~/.omp/agent/themes/` and switch the themes:
-
-```sh
-omp config set theme.dark korean-temple
-omp config set theme.light korean-temple-sky
-```
-
 ## Other tools
 
 Each tool has a dark `korean-temple` file and a light `korean-temple-sky` file. The table shows the dark one.
