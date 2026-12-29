@@ -87,7 +87,13 @@ require('korean-temple').setup {
 
 `comments`, `keywords`, `functions`, `variables`에는 `:help nvim_set_hl()`의 속성을 넣습니다. `comments`는 인레이 힌트, 인라인 제안, 줄 옆 git blame에도 적용되므로 `comments = {}`로 두면 기울임꼴이 모두 꺼집니다.
 
-`floats`는 플로팅 창과 자동 완성 메뉴에, `sidebars`는 Neo-tree에 적용됩니다.
+`floats`는 플로팅 창, 자동 완성 메뉴, Telescope, fzf-lua에, `sidebars`는 Neo-tree와 nvim-tree에 적용됩니다.
+
+## 플러그인
+
+다음 플러그인은 테마에 전용 색이 있습니다. blink.cmp, bufferline, Copilot, flash, fzf-lua, gitsigns, indent-blankline, lualine, Mason, mini.nvim, Neo-tree, Neogit, noice, nvim-cmp, nvim-notify, nvim-tree, nvim-treesitter-context, rainbow-delimiters, render-markdown, snacks, Telescope, vim-illuminate, which-key
+
+Diffview, nvim-dap-ui, todo-comments, Trouble는 따로 설정하지 않아도 테마 색을 따라갑니다.
 
 ## Ghostty
 

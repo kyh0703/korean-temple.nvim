@@ -416,15 +416,135 @@ local cases = {
       for _, name in ipairs { 'NormalFloat', 'FloatBorder', 'FloatTitle', 'Pmenu' } do
         assert(hl(name).bg == nil, name .. ' still has a background')
       end
+      for _, name in ipairs { 'TelescopeNormal', 'TelescopeBorder', 'FzfLuaNormal', 'FzfLuaBorder' } do
+        assert(hl(name).fg and hl(name).bg == nil, name .. ' does not follow the floats')
+      end
       assert(hl('PmenuSel').bg, 'PmenuSel lost its background')
       assert(hl('NeoTreeNormal').bg, 'floats changed the sidebar')
 
       load { styles = { sidebars = 'transparent' } }
-      for _, name in ipairs { 'NeoTreeNormal', 'NeoTreeNormalNC' } do
-        assert(hl(name).bg == nil, name .. ' still has a background')
+      for _, name in ipairs { 'NeoTreeNormal', 'NeoTreeNormalNC', 'NvimTreeNormal', 'NvimTreeNormalNC' } do
+        assert(hl(name).fg and hl(name).bg == nil, name .. ' does not follow the sidebars')
       end
       assert(hl('NormalFloat').bg, 'sidebars changed the floats')
     end,
+  },
+  {
+    'keeps plugin text readable on its own background',
+    each_theme(function()
+      local groups = {
+        'BufferLineIndicatorSelected',
+        'BufferLineTabSelected',
+        'FzfLuaBufFlagAlt',
+        'FzfLuaBufFlagCur',
+        'FzfLuaBufNr',
+        'FzfLuaHeaderBind',
+        'FzfLuaHeaderText',
+        'FzfLuaLivePrompt',
+        'FzfLuaLiveSym',
+        'FzfLuaPathColNr',
+        'FzfLuaPathLineNr',
+        'FzfLuaTabMarker',
+        'FzfLuaTabTitle',
+        'MasonHeader',
+        'MasonHeaderSecondary',
+        'MasonHighlight',
+        'MasonHighlightBlock',
+        'MasonHighlightBlockBold',
+        'MasonHighlightBlockBoldSecondary',
+        'MasonHighlightBlockSecondary',
+        'MasonHighlightSecondary',
+        'MasonMuted',
+        'MasonMutedBlock',
+        'MasonMutedBlockBold',
+        'MiniJump2dSpot',
+        'MiniJump2dSpotAhead',
+        'MiniStatuslineModeCommand',
+        'MiniStatuslineModeInsert',
+        'MiniStatuslineModeNormal',
+        'MiniStatuslineModeOther',
+        'MiniStatuslineModeReplace',
+        'MiniStatuslineModeVisual',
+        'NeogitActiveItem',
+        'NeogitChangeAdded',
+        'NeogitChangeCopied',
+        'NeogitChangeDeleted',
+        'NeogitChangeModified',
+        'NeogitChangeNewFile',
+        'NeogitChangeRenamed',
+        'NeogitChangeUnmerged',
+        'NeogitChangeUpdated',
+        'NeogitCommitViewHeader',
+        'NeogitDiffAdd',
+        'NeogitDiffAddCursor',
+        'NeogitDiffAddHighlight',
+        'NeogitDiffAddInline',
+        'NeogitDiffContext',
+        'NeogitDiffContextCursor',
+        'NeogitDiffContextHighlight',
+        'NeogitDiffDelete',
+        'NeogitDiffDeleteCursor',
+        'NeogitDiffDeleteHighlight',
+        'NeogitDiffDeleteInline',
+        'NeogitDiffHeader',
+        'NeogitDiffHeaderHighlight',
+        'NeogitFloatHeader',
+        'NeogitFloatHeaderHighlight',
+        'NeogitGraphBoldGray',
+        'NeogitGraphBoldWhite',
+        'NeogitHunkHeader',
+        'NeogitHunkHeaderCursor',
+        'NeogitHunkHeaderHighlight',
+        'NeogitHunkMergeHeader',
+        'NeogitHunkMergeHeaderCursor',
+        'NeogitHunkMergeHeaderHighlight',
+        'NeogitSectionHeader',
+        'NotifyDEBUGTitle',
+        'NotifyERRORTitle',
+        'NotifyINFOTitle',
+        'NotifyTRACETitle',
+        'NotifyWARNTitle',
+        'NvimTreeFolderArrowClosed',
+        'NvimTreeFolderArrowOpen',
+        'NvimTreeFolderIcon',
+        'NvimTreeWindowPicker',
+      }
+      local bg = hl('Normal').bg
+      for _, name in ipairs(groups) do
+        local group = hl(name)
+        assert(group.fg, name .. ' has no color')
+        between(contrast(group.fg, group.bg or bg), 4, 21, name)
+      end
+      for level = 1, 6 do
+        local name = ('RenderMarkdownH%dBg'):format(level)
+        assert(hl(name).bg, name .. ' has no background')
+        between(contrast(hl('Title').fg, hl(name).bg), 4, 21, name)
+      end
+    end),
+  },
+  {
+    'gives rainbow delimiters seven different colors',
+    each_theme(function()
+      local seen = {}
+      for _, color in ipairs { 'Red', 'Orange', 'Yellow', 'Green', 'Cyan', 'Blue', 'Violet' } do
+        local fg = hl('RainbowDelimiter' .. color).fg
+        assert(fg, color .. ' has no color')
+        assert(not seen[fg], color .. ' repeats ' .. tostring(seen[fg]))
+        seen[fg] = color
+      end
+    end),
+  },
+  {
+    'colors completion kinds the same in blink.cmp and nvim-cmp',
+    each_theme(function()
+      for _, kind in ipairs { 'Function', 'Class', 'Keyword', 'Field', 'Constant', 'Module', 'Snippet', 'Text' } do
+        local blink, cmp = hl('BlinkCmpKind' .. kind), hl('CmpItemKind' .. kind)
+        assert(blink.fg, kind .. ' has no color')
+        assert(blink.fg == cmp.fg, kind .. ' differs')
+      end
+      assert(hl('CmpItemKindFunction').fg == hl('Function').fg, 'Function kind does not match functions in code')
+      assert(hl('CmpItemKindField').fg == hl('@property').fg, 'Field kind does not match properties in code')
+    end),
   },
   {
     'leaves terminal colors alone when terminal_colors is off',

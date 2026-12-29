@@ -155,7 +155,131 @@ local function diagnostics(c, styles)
   return groups
 end
 
-local function plugins(c, styles)
+local function completion(c)
+  local groups = {
+    CmpItemAbbrDeprecated = { fg = c.comment, strikethrough = true },
+    CmpItemAbbrMatch = { link = 'PmenuMatch' },
+    CmpItemAbbrMatchFuzzy = { link = 'PmenuMatch' },
+    CmpItemMenu = { fg = c.comment },
+  }
+  local kinds = {
+    Class = 'Type',
+    Color = 'Special',
+    Constant = 'Constant',
+    Constructor = '@constructor',
+    Enum = 'Type',
+    EnumMember = 'Constant',
+    Event = 'Special',
+    Field = '@property',
+    File = 'Directory',
+    Folder = 'Directory',
+    Function = 'Function',
+    Interface = 'Type',
+    Keyword = 'Keyword',
+    Method = 'Function',
+    Module = '@module',
+    Operator = 'Operator',
+    Property = '@property',
+    Reference = 'Special',
+    Snippet = 'PreProc',
+    Struct = 'Type',
+    Text = 'Identifier',
+    TypeParameter = 'Type',
+    Unit = 'Constant',
+    Value = 'Constant',
+    Variable = '@variable',
+  }
+  for kind, group in pairs(kinds) do
+    groups['BlinkCmpKind' .. kind] = { link = group }
+    groups['CmpItemKind' .. kind] = { link = group }
+  end
+  return groups
+end
+
+local function neogit(c)
+  local groups = {
+    NeogitActiveItem = { fg = c.bg, bg = c.orange, bold = true },
+    NeogitBranch = { fg = c.violet, bold = true },
+    NeogitBranchHead = { fg = c.violet, bold = true, underline = true },
+    NeogitChangeAdded = { fg = c.green, bold = true },
+    NeogitChangeCopied = { fg = c.cyan, bold = true },
+    NeogitChangeDeleted = { fg = c.red, bold = true },
+    NeogitChangeModified = { fg = c.yellow, bold = true },
+    NeogitChangeNewFile = { fg = c.green, bold = true },
+    NeogitChangeRenamed = { fg = c.blue, bold = true },
+    NeogitChangeUnmerged = { fg = c.magenta, bold = true },
+    NeogitChangeUpdated = { fg = c.orange, bold = true },
+    NeogitCommitViewHeader = { fg = c.bg, bg = c.cyan, bold = true },
+    NeogitDiffAdd = { fg = c.green, bg = c.diff_add },
+    NeogitDiffAddCursor = { fg = c.green, bg = c.diff_add },
+    NeogitDiffAddHighlight = { fg = c.green, bg = c.diff_add },
+    NeogitDiffAddInline = { fg = c.bg, bg = c.green, bold = true },
+    NeogitDiffAdditions = { link = 'Added' },
+    NeogitDiffContext = { fg = c.fg_dim },
+    NeogitDiffContextCursor = { fg = c.fg, bg = c.bg_line },
+    NeogitDiffContextHighlight = { fg = c.fg, bg = c.bg_float },
+    NeogitDiffDelete = { fg = c.red, bg = c.diff_delete },
+    NeogitDiffDeleteCursor = { fg = c.red, bg = c.diff_delete },
+    NeogitDiffDeleteHighlight = { fg = c.red, bg = c.diff_delete },
+    NeogitDiffDeleteInline = { fg = c.bg, bg = c.red, bold = true },
+    NeogitDiffDeletions = { link = 'Removed' },
+    NeogitDiffHeader = { fg = c.blue, bg = c.bg_line, bold = true },
+    NeogitDiffHeaderHighlight = { fg = c.yellow, bg = c.bg_line, bold = true },
+    NeogitFilePath = { fg = c.blue },
+    NeogitFloatBorder = { link = 'FloatBorder' },
+    NeogitFloatHeader = { fg = c.fg, bg = c.bg_line, bold = true },
+    NeogitFloatHeaderHighlight = { fg = c.cyan, bg = c.bg_line, bold = true },
+    NeogitGraphAuthor = { fg = c.orange },
+    NeogitHunkHeader = { fg = c.fg_dim, bg = c.bg_line, bold = true },
+    NeogitHunkHeaderCursor = { fg = c.fg, bg = c.bg_visual, bold = true },
+    NeogitHunkHeaderHighlight = { fg = c.fg, bg = c.bg_visual, bold = true },
+    NeogitHunkMergeHeader = { fg = c.fg_dim, bg = c.bg_line, bold = true },
+    NeogitHunkMergeHeaderCursor = { fg = c.fg, bg = c.bg_visual, bold = true },
+    NeogitHunkMergeHeaderHighlight = { fg = c.fg, bg = c.bg_visual, bold = true },
+    NeogitNormalFloat = { link = 'NormalFloat' },
+    NeogitPopupActionKey = { fg = c.orange },
+    NeogitPopupConfigKey = { fg = c.orange },
+    NeogitPopupOptionKey = { fg = c.orange },
+    NeogitPopupSwitchKey = { fg = c.orange },
+    NeogitRemote = { fg = c.green, bold = true },
+    NeogitSectionHeader = { fg = c.red, bold = true },
+    NeogitTagDistance = { fg = c.cyan },
+    NeogitTagName = { fg = c.yellow },
+    NeogitUnmergedInto = { fg = c.magenta, bold = true },
+    NeogitUnpulledFrom = { fg = c.magenta, bold = true },
+    NeogitUnpushedTo = { fg = c.magenta, bold = true },
+  }
+  local graph = {
+    Blue = c.blue,
+    Cyan = c.cyan,
+    Gray = c.comment,
+    Green = c.green,
+    Orange = c.orange,
+    Purple = c.violet,
+    Red = c.red,
+    White = c.fg,
+    Yellow = c.yellow,
+  }
+  for name, color in pairs(graph) do
+    groups['NeogitGraph' .. name] = { fg = color }
+    groups['NeogitGraphBold' .. name] = { fg = color, bold = true }
+  end
+  return groups
+end
+
+local function notify(c)
+  local groups = { NotifyBackground = { bg = c.bg } }
+  for level, color in pairs { ERROR = c.red, WARN = c.orange, INFO = c.blue, DEBUG = c.comment, TRACE = c.violet } do
+    for _, part in ipairs { 'Border', 'Icon', 'Title' } do
+      groups['Notify' .. level .. part] = { fg = color }
+    end
+  end
+  return groups
+end
+
+local function plugins(c, options)
+  local styles = options.styles
+  local bg = not options.transparent and c.bg or nil
   local bg_sidebar = styles.sidebars ~= 'transparent' and c.bg_dark or nil
   return {
     BlinkCmpMenu = { link = 'Pmenu' },
@@ -163,19 +287,58 @@ local function plugins(c, styles)
     BlinkCmpMenuSelection = { link = 'PmenuSel' },
     BlinkCmpLabelMatch = { link = 'PmenuMatch' },
     BlinkCmpGhostText = styled(c.comment, styles.comments),
+    BufferLineIndicatorSelected = { fg = c.yellow, bg = bg },
+    BufferLineTabSelected = { fg = c.yellow, bg = bg, bold = true },
     CopilotSuggestion = styled(c.comment, styles.comments),
     FlashLabel = { fg = c.bg, bg = c.orange, bold = true },
     FlashMatch = { bg = c.bg_select },
     FlashBackdrop = { fg = c.comment },
+    FzfLuaBorder = { link = 'FloatBorder' },
+    FzfLuaBufFlagAlt = { fg = c.cyan },
+    FzfLuaBufFlagCur = { fg = c.red },
+    FzfLuaBufNr = { fg = c.orange },
+    FzfLuaFzfMatch = { link = 'PmenuMatch' },
+    FzfLuaHeaderBind = { fg = c.orange },
+    FzfLuaHeaderText = { fg = c.cyan },
+    FzfLuaLivePrompt = { fg = c.magenta },
+    FzfLuaLiveSym = { fg = c.magenta },
+    FzfLuaNormal = { link = 'NormalFloat' },
+    FzfLuaPathColNr = { fg = c.cyan },
+    FzfLuaPathLineNr = { fg = c.green },
+    FzfLuaTabMarker = { fg = c.yellow },
+    FzfLuaTabTitle = { fg = c.blue },
+    FzfLuaTitle = { link = 'FloatTitle' },
     GitSignsAdd = { link = 'Added' },
     GitSignsChange = { link = 'Changed' },
     GitSignsDelete = { link = 'Removed' },
     GitSignsCurrentLineBlame = styled(c.comment, styles.comments),
     Blamer = styled(c.comment, styles.comments),
+    IlluminatedWordRead = { link = 'LspReferenceRead' },
+    IlluminatedWordText = { link = 'LspReferenceText' },
+    IlluminatedWordWrite = { link = 'LspReferenceWrite' },
     IblIndent = { fg = c.bg_visual },
     IblScope = { fg = c.border },
     IndentLine = { fg = c.bg_visual },
     IndentLineCurrent = { fg = c.border },
+    MasonHeader = { fg = c.bg, bg = c.yellow, bold = true },
+    MasonHeaderSecondary = { fg = c.bg, bg = c.cyan, bold = true },
+    MasonHighlight = { fg = c.cyan },
+    MasonHighlightBlock = { fg = c.bg, bg = c.cyan },
+    MasonHighlightBlockBold = { fg = c.bg, bg = c.cyan, bold = true },
+    MasonHighlightBlockBoldSecondary = { fg = c.bg, bg = c.yellow, bold = true },
+    MasonHighlightBlockSecondary = { fg = c.bg, bg = c.yellow },
+    MasonHighlightSecondary = { fg = c.yellow },
+    MasonMuted = { fg = c.comment },
+    MasonMutedBlock = { fg = c.fg, bg = c.bg_visual },
+    MasonMutedBlockBold = { fg = c.fg, bg = c.bg_visual, bold = true },
+    MiniJump2dSpot = { fg = c.orange, bold = true, nocombine = true },
+    MiniJump2dSpotAhead = { fg = c.cyan, nocombine = true },
+    MiniStatuslineModeCommand = { fg = c.bg_dark, bg = c.yellow, bold = true },
+    MiniStatuslineModeInsert = { fg = c.bg_dark, bg = c.green, bold = true },
+    MiniStatuslineModeNormal = { fg = c.bg_dark, bg = c.red, bold = true },
+    MiniStatuslineModeOther = { fg = c.bg_dark, bg = c.cyan, bold = true },
+    MiniStatuslineModeReplace = { fg = c.bg_dark, bg = c.orange, bold = true },
+    MiniStatuslineModeVisual = { fg = c.bg_dark, bg = c.violet, bold = true },
     NeoTreeNormal = { fg = c.fg, bg = bg_sidebar },
     NeoTreeNormalNC = { fg = c.fg, bg = bg_sidebar },
     NeoTreeRootName = { fg = c.red, bold = true },
@@ -185,7 +348,33 @@ local function plugins(c, styles)
     NeoTreeGitUntracked = { fg = c.orange },
     NoiceCmdlinePopupBorder = { fg = c.border },
     NoiceCmdlineIcon = { fg = c.yellow },
-    NotifyBackground = { bg = c.bg },
+    NvimTreeFolderArrowClosed = { fg = c.comment },
+    NvimTreeFolderArrowOpen = { fg = c.comment },
+    NvimTreeFolderIcon = { fg = c.blue },
+    NvimTreeGitDeletedIcon = { link = 'Removed' },
+    NvimTreeGitDirtyIcon = { link = 'Changed' },
+    NvimTreeGitMergeIcon = { fg = c.magenta },
+    NvimTreeGitNewIcon = { fg = c.orange },
+    NvimTreeGitRenamedIcon = { fg = c.blue },
+    NvimTreeGitStagedIcon = { link = 'Added' },
+    NvimTreeIndentMarker = { fg = c.border },
+    NvimTreeNormal = { fg = c.fg, bg = bg_sidebar },
+    NvimTreeNormalNC = { fg = c.fg, bg = bg_sidebar },
+    NvimTreeRootFolder = { fg = c.red, bold = true },
+    NvimTreeWindowPicker = { fg = c.bg, bg = c.orange, bold = true },
+    RainbowDelimiterBlue = { fg = c.blue },
+    RainbowDelimiterCyan = { fg = c.cyan },
+    RainbowDelimiterGreen = { fg = c.green },
+    RainbowDelimiterOrange = { fg = c.orange },
+    RainbowDelimiterRed = { fg = c.red },
+    RainbowDelimiterViolet = { fg = c.violet },
+    RainbowDelimiterYellow = { fg = c.yellow },
+    RenderMarkdownH1Bg = { bg = c.bg_float },
+    RenderMarkdownH2Bg = { bg = c.bg_float },
+    RenderMarkdownH3Bg = { bg = c.bg_float },
+    RenderMarkdownH4Bg = { bg = c.bg_float },
+    RenderMarkdownH5Bg = { bg = c.bg_float },
+    RenderMarkdownH6Bg = { bg = c.bg_float },
     SnacksIndent = { fg = c.bg_visual },
     SnacksIndentScope = { fg = c.border },
     SnacksPickerMatch = { link = 'PmenuMatch' },
@@ -194,6 +383,14 @@ local function plugins(c, styles)
     SnacksDashboardIcon = { fg = c.cyan },
     SnacksDashboardKey = { fg = c.orange },
     SnacksDashboardDesc = { fg = c.fg },
+    TelescopeBorder = { link = 'FloatBorder' },
+    TelescopeMatching = { link = 'PmenuMatch' },
+    TelescopeNormal = { link = 'NormalFloat' },
+    TelescopePromptCounter = { fg = c.comment },
+    TelescopePromptPrefix = { fg = c.orange },
+    TelescopeSelection = { link = 'PmenuSel' },
+    TelescopeTitle = { link = 'FloatTitle' },
+    TreesitterContext = { bg = c.bg_line },
     WhichKey = { fg = c.orange },
     WhichKeyGroup = { fg = c.blue },
     WhichKeyDesc = { fg = c.fg },
@@ -203,7 +400,16 @@ end
 
 function M.get(colors, options)
   local styles = options.styles
-  return vim.tbl_extend('error', editor(colors, options), syntax(colors, styles), diagnostics(colors, styles), plugins(colors, styles))
+  return vim.tbl_extend(
+    'error',
+    editor(colors, options),
+    syntax(colors, styles),
+    diagnostics(colors, styles),
+    completion(colors),
+    neogit(colors),
+    notify(colors),
+    plugins(colors, options)
+  )
 end
 
 return M

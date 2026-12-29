@@ -87,7 +87,13 @@ By default the editor shows your terminal's background. If your terminal does no
 
 `comments`, `keywords`, `functions` and `variables` take any attributes from `:help nvim_set_hl()`. `comments` also covers inlay hints, inline suggestions and inline git blame, so `comments = {}` turns off italics for all of them.
 
-`floats` covers floating windows and completion menus. `sidebars` covers Neo-tree.
+`floats` covers floating windows, completion menus, Telescope and fzf-lua. `sidebars` covers Neo-tree and nvim-tree.
+
+## Plugins
+
+These plugins have their own colors in the theme: blink.cmp, bufferline, Copilot, flash, fzf-lua, gitsigns, indent-blankline, lualine, Mason, mini.nvim, Neo-tree, Neogit, noice, nvim-cmp, nvim-notify, nvim-tree, nvim-treesitter-context, rainbow-delimiters, render-markdown, snacks, Telescope, vim-illuminate and which-key.
+
+Diffview, nvim-dap-ui, todo-comments and Trouble pick up matching colors on their own.
 
 ## Ghostty
 
