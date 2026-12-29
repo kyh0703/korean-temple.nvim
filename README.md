@@ -69,12 +69,25 @@ In both themes, body text keeps a contrast ratio between 7:1 and 9:1, and accent
 ```lua
 require('korean-temple').setup {
   transparent = true,
+  terminal_colors = true, -- colors for :terminal
+  styles = {
+    comments = { italic = true },
+    keywords = {},
+    functions = {},
+    variables = {},
+    floats = 'normal', -- or 'transparent'
+    sidebars = 'normal', -- or 'transparent'
+  },
   on_colors = function(colors) end,
   on_highlights = function(highlights, colors) end,
 }
 ```
 
 By default the editor shows your terminal's background. If your terminal does not use a Korean Temple theme, set `transparent = false` to paint the theme's own background.
+
+`comments`, `keywords`, `functions` and `variables` take any attributes from `:help nvim_set_hl()`. `comments` also covers inlay hints, inline suggestions and inline git blame, so `comments = {}` turns off italics for all of them.
+
+`floats` covers floating windows and completion menus. `sidebars` covers Neo-tree.
 
 ## Ghostty
 

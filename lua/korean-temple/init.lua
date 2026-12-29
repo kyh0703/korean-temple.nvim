@@ -2,6 +2,15 @@ local M = {}
 
 local defaults = {
   transparent = true,
+  terminal_colors = true,
+  styles = {
+    comments = { italic = true },
+    keywords = {},
+    functions = {},
+    variables = {},
+    floats = 'normal',
+    sidebars = 'normal',
+  },
   on_colors = function() end,
   on_highlights = function() end,
 }
@@ -10,6 +19,7 @@ local options = defaults
 
 function M.setup(opts)
   options = vim.tbl_extend('force', defaults, opts or {})
+  options.styles = vim.tbl_extend('force', defaults.styles, options.styles)
 end
 
 local function set_terminal_colors(c)
@@ -52,7 +62,9 @@ function M.load(name, background)
   for group, spec in pairs(highlights) do
     vim.api.nvim_set_hl(0, group, spec)
   end
-  set_terminal_colors(colors)
+  if options.terminal_colors then
+    set_terminal_colors(colors)
+  end
 end
 
 return M

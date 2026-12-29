@@ -69,12 +69,25 @@ Neovim 0.10 이상이 필요합니다. lualine은 `theme = 'auto'`로 자동 적
 ```lua
 require('korean-temple').setup {
   transparent = true,
+  terminal_colors = true, -- :terminal 색
+  styles = {
+    comments = { italic = true },
+    keywords = {},
+    functions = {},
+    variables = {},
+    floats = 'normal', -- 또는 'transparent'
+    sidebars = 'normal', -- 또는 'transparent'
+  },
   on_colors = function(colors) end,
   on_highlights = function(highlights, colors) end,
 }
 ```
 
 기본값에서는 터미널 배경이 그대로 보입니다. 터미널에 Korean Temple 테마를 쓰지 않는다면 `transparent = false`로 테마 배경을 칠하세요.
+
+`comments`, `keywords`, `functions`, `variables`에는 `:help nvim_set_hl()`의 속성을 넣습니다. `comments`는 인레이 힌트, 인라인 제안, 줄 옆 git blame에도 적용되므로 `comments = {}`로 두면 기울임꼴이 모두 꺼집니다.
+
+`floats`는 플로팅 창과 자동 완성 메뉴에, `sidebars`는 Neo-tree에 적용됩니다.
 
 ## Ghostty
 

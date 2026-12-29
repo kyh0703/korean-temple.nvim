@@ -1,12 +1,18 @@
 local M = {}
 
-local function editor(c, bg)
+local function styled(fg, style)
+  return vim.tbl_extend('force', { fg = fg }, style)
+end
+
+local function editor(c, options)
+  local bg = not options.transparent and c.bg or nil
+  local bg_float = options.styles.floats ~= 'transparent' and c.bg_float or nil
   return {
     Normal = { fg = c.fg, bg = bg },
     NormalNC = { fg = c.fg, bg = bg },
-    NormalFloat = { fg = c.fg, bg = c.bg_float },
-    FloatBorder = { fg = c.border, bg = c.bg_float },
-    FloatTitle = { fg = c.yellow, bg = c.bg_float, bold = true },
+    NormalFloat = { fg = c.fg, bg = bg_float },
+    FloatBorder = { fg = c.border, bg = bg_float },
+    FloatTitle = { fg = c.yellow, bg = bg_float, bold = true },
     Cursor = { fg = c.bg, bg = c.fg },
     CursorLine = { bg = c.bg_line },
     CursorColumn = { bg = c.bg_line },
@@ -30,7 +36,7 @@ local function editor(c, bg)
     CurSearch = { link = 'IncSearch' },
     Substitute = { fg = c.bg, bg = c.red },
     MatchParen = { fg = c.cyan, bg = c.bg_visual, bold = true },
-    Pmenu = { fg = c.fg, bg = c.bg_float },
+    Pmenu = { fg = c.fg, bg = bg_float },
     PmenuSel = { bg = c.bg_select, bold = true },
     PmenuMatch = { fg = c.orange, bold = true },
     PmenuMatchSel = { fg = c.orange, bold = true },
@@ -65,16 +71,16 @@ local function editor(c, bg)
   }
 end
 
-local function syntax(c)
+local function syntax(c, styles)
   return {
-    Comment = { fg = c.comment, italic = true },
+    Comment = styled(c.comment, styles.comments),
     Constant = { fg = c.orange },
     String = { fg = c.green },
     Character = { fg = c.green },
-    Identifier = { fg = c.fg },
-    Function = { fg = c.blue },
-    Statement = { fg = c.red },
-    Keyword = { fg = c.red },
+    Identifier = styled(c.fg, styles.variables),
+    Function = styled(c.blue, styles.functions),
+    Statement = styled(c.red, styles.keywords),
+    Keyword = styled(c.red, styles.keywords),
     Operator = { fg = c.fg_dim },
     Delimiter = { fg = c.fg_dim },
     PreProc = { fg = c.magenta },
@@ -84,9 +90,9 @@ local function syntax(c)
     Error = { fg = c.red },
     Todo = { fg = c.bg, bg = c.yellow, bold = true },
 
-    ['@variable'] = { fg = c.fg },
-    ['@variable.builtin'] = { fg = c.violet },
-    ['@variable.parameter'] = { fg = c.fg },
+    ['@variable'] = styled(c.fg, styles.variables),
+    ['@variable.builtin'] = styled(c.violet, styles.variables),
+    ['@variable.parameter'] = styled(c.fg, styles.variables),
     ['@variable.member'] = { fg = c.cyan },
     ['@property'] = { fg = c.cyan },
     ['@constant'] = { link = 'Constant' },
@@ -98,8 +104,8 @@ local function syntax(c)
     ['@function.builtin'] = { link = 'Function' },
     ['@constructor'] = { fg = c.yellow },
     ['@constructor.lua'] = { fg = c.fg_dim },
-    ['@keyword.import'] = { fg = c.magenta },
-    ['@keyword.operator'] = { fg = c.red },
+    ['@keyword.import'] = styled(c.magenta, styles.keywords),
+    ['@keyword.operator'] = styled(c.red, styles.keywords),
     ['@type.builtin'] = { link = 'Type' },
     ['@attribute'] = { fg = c.magenta },
     ['@punctuation'] = { link = 'Delimiter' },
@@ -131,7 +137,7 @@ local function syntax(c)
   }
 end
 
-local function diagnostics(c)
+local function diagnostics(c, styles)
   local groups = {
     DiagnosticUnnecessary = { fg = c.comment },
     DiagnosticDeprecated = { sp = c.fg_dim, strikethrough = true },
@@ -139,7 +145,7 @@ local function diagnostics(c)
     LspReferenceRead = { bg = c.bg_visual },
     LspReferenceWrite = { bg = c.bg_visual, bold = true },
     LspSignatureActiveParameter = { fg = c.orange, bold = true },
-    LspInlayHint = { fg = c.comment, italic = true },
+    LspInlayHint = styled(c.comment, styles.comments),
     LspCodeLens = { fg = c.comment },
   }
   for name, color in pairs { Error = c.red, Warn = c.orange, Info = c.blue, Hint = c.cyan, Ok = c.green } do
@@ -149,28 +155,29 @@ local function diagnostics(c)
   return groups
 end
 
-local function plugins(c)
+local function plugins(c, styles)
+  local bg_sidebar = styles.sidebars ~= 'transparent' and c.bg_dark or nil
   return {
     BlinkCmpMenu = { link = 'Pmenu' },
     BlinkCmpMenuBorder = { link = 'FloatBorder' },
     BlinkCmpMenuSelection = { link = 'PmenuSel' },
     BlinkCmpLabelMatch = { link = 'PmenuMatch' },
-    BlinkCmpGhostText = { fg = c.comment, italic = true },
-    CopilotSuggestion = { fg = c.comment, italic = true },
+    BlinkCmpGhostText = styled(c.comment, styles.comments),
+    CopilotSuggestion = styled(c.comment, styles.comments),
     FlashLabel = { fg = c.bg, bg = c.orange, bold = true },
     FlashMatch = { bg = c.bg_select },
     FlashBackdrop = { fg = c.comment },
     GitSignsAdd = { link = 'Added' },
     GitSignsChange = { link = 'Changed' },
     GitSignsDelete = { link = 'Removed' },
-    GitSignsCurrentLineBlame = { fg = c.comment, italic = true },
-    Blamer = { fg = c.comment, italic = true },
+    GitSignsCurrentLineBlame = styled(c.comment, styles.comments),
+    Blamer = styled(c.comment, styles.comments),
     IblIndent = { fg = c.bg_visual },
     IblScope = { fg = c.border },
     IndentLine = { fg = c.bg_visual },
     IndentLineCurrent = { fg = c.border },
-    NeoTreeNormal = { fg = c.fg, bg = c.bg_dark },
-    NeoTreeNormalNC = { fg = c.fg, bg = c.bg_dark },
+    NeoTreeNormal = { fg = c.fg, bg = bg_sidebar },
+    NeoTreeNormalNC = { fg = c.fg, bg = bg_sidebar },
     NeoTreeRootName = { fg = c.red, bold = true },
     NeoTreeGitAdded = { link = 'Added' },
     NeoTreeGitModified = { link = 'Changed' },
@@ -195,8 +202,8 @@ local function plugins(c)
 end
 
 function M.get(colors, options)
-  local bg = not options.transparent and colors.bg or nil
-  return vim.tbl_extend('error', editor(colors, bg), syntax(colors), diagnostics(colors), plugins(colors))
+  local styles = options.styles
+  return vim.tbl_extend('error', editor(colors, options), syntax(colors, styles), diagnostics(colors, styles), plugins(colors, styles))
 end
 
 return M

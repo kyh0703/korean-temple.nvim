@@ -324,8 +324,13 @@ local cases = {
   {
     'links only to groups that exist',
     function()
-      load()
-      for name, spec in pairs(require('korean-temple.groups').get(require('korean-temple.palette').get(), { transparent = false })) do
+      local groups
+      load {
+        on_highlights = function(highlights)
+          groups = highlights
+        end,
+      }
+      for name, spec in pairs(groups) do
         if spec.link then
           assert(next(hl(name)), name .. ' -> ' .. spec.link)
         end
@@ -358,6 +363,77 @@ local cases = {
     function()
       load { transparent = false }
       assert(hl('Normal').bg == 0x052c21, 'Normal has no jade background')
+    end,
+  },
+  {
+    'keeps the default look when no style is set',
+    function()
+      load()
+      assert(hl('Comment').italic, 'Comment lost its italics')
+      for _, name in ipairs { 'Keyword', 'Function', 'Identifier' } do
+        assert(not hl(name).italic and not hl(name).bold, name .. ' gained a style')
+      end
+      assert(hl('NormalFloat').bg == 0x073527, 'NormalFloat background changed')
+      assert(hl('NeoTreeNormal').bg == 0x042017, 'NeoTreeNormal background changed')
+    end,
+  },
+  {
+    'replaces the default comment style',
+    function()
+      for _, comments in ipairs { {}, { italic = false }, { bold = true } } do
+        load { styles = { comments = comments } }
+        for _, name in ipairs { 'Comment', 'LspInlayHint', 'CopilotSuggestion', 'BlinkCmpGhostText', 'GitSignsCurrentLineBlame', 'Blamer' } do
+          assert(not hl(name).italic, name .. ' is still italic')
+          assert((hl(name).bold or false) == (comments.bold or false), name .. ' ignores bold')
+          assert(hl(name).fg == 0x7e958c, name .. ' lost its color')
+        end
+      end
+    end,
+  },
+  {
+    'styles keywords, functions and variables separately',
+    function()
+      local targets = {
+        keywords = { 'Statement', 'Keyword', '@keyword.import', '@keyword.operator' },
+        functions = { 'Function', '@function.builtin' },
+        variables = { 'Identifier', '@variable', '@variable.builtin', '@variable.parameter' },
+      }
+      for style in pairs(targets) do
+        load { styles = { [style] = { bold = true } } }
+        for other, names in pairs(targets) do
+          for _, name in ipairs(names) do
+            assert((hl(name).bold or false) == (style == other), ('%s with styles.%s'):format(name, style))
+          end
+        end
+        assert(hl('Comment').italic, 'styles.' .. style .. ' reset the comment style')
+      end
+    end,
+  },
+  {
+    'leaves floats and sidebars to the terminal when asked',
+    function()
+      load { styles = { floats = 'transparent' } }
+      for _, name in ipairs { 'NormalFloat', 'FloatBorder', 'FloatTitle', 'Pmenu' } do
+        assert(hl(name).bg == nil, name .. ' still has a background')
+      end
+      assert(hl('PmenuSel').bg, 'PmenuSel lost its background')
+      assert(hl('NeoTreeNormal').bg, 'floats changed the sidebar')
+
+      load { styles = { sidebars = 'transparent' } }
+      for _, name in ipairs { 'NeoTreeNormal', 'NeoTreeNormalNC' } do
+        assert(hl(name).bg == nil, name .. ' still has a background')
+      end
+      assert(hl('NormalFloat').bg, 'sidebars changed the floats')
+    end,
+  },
+  {
+    'leaves terminal colors alone when terminal_colors is off',
+    function()
+      vim.g.terminal_color_1 = '#123456'
+      load { terminal_colors = false }
+      assert(vim.g.terminal_color_1 == '#123456', 'terminal_color_1 is ' .. tostring(vim.g.terminal_color_1))
+      load()
+      assert(vim.g.terminal_color_1 == '#d97356', 'terminal_color_1 is ' .. tostring(vim.g.terminal_color_1))
     end,
   },
   {
